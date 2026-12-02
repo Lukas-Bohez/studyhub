@@ -61,7 +61,7 @@ export default function PlanningPage({ goals, onToggleGoal, onAddGoal, onRemoveG
           </span>
         }
       >
-        <ul className="studybars">
+        <ul className="studybars" aria-label="Studietijd per dag">
           {studyDays.map((day) => (
             <li
               key={day.id}
@@ -70,9 +70,19 @@ export default function PlanningPage({ goals, onToggleGoal, onAddGoal, onRemoveG
               aria-current={day.today ? 'date' : undefined}
             >
               <span className="studybar__value">{hoursText(day.hours)}</span>
-              <span className="studybar__track">
-                <span className="studybar__fill" style={{ '--v': day.hours / MAX_HOURS }} />
-              </span>
+              <svg
+                className="studybar__track"
+                viewBox="0 0 56 140"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect
+                  className="studybar__fill"
+                  width="56"
+                  height="140"
+                  style={{ '--v': day.hours / MAX_HOURS }}
+                />
+              </svg>
               <span className="studybar__label">
                 {day.id}
                 {day.today ? (

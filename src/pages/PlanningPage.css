@@ -41,10 +41,9 @@
 
   /* Zelfde techniek als de grafiek op Resultaten: een volle staaf die met transform wordt ingekort. */
   .studybar__fill {
-    display: block;
-    block-size: 100%;
-    background: var(--color-chart-series-1);
+    fill: var(--color-chart-series-1);
     transform: scaleY(var(--v));
+    transform-box: fill-box;
     transform-origin: 50% 100%;
     transition: transform var(--duration-chart) var(--ease-out);
 
@@ -54,7 +53,7 @@
   }
 
   .studybar[data-today='true'] .studybar__fill {
-    background: var(--color-chart-series-3);
+    fill: var(--color-chart-series-3);
   }
 
   .studybar__label {
