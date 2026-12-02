@@ -1,0 +1,69 @@
+@layer components {
+  /* Het paneel vult de hoogte van de rij (even hoog als Weekdoelen); de inhoud staat in het midden
+     van die ruimte, zodat er geen lege strook onder de timer blijft als de lijst langer wordt. */
+  #pomodoro {
+    grid-template-rows: auto 1fr;
+  }
+
+  .pomodoro {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-4);
+  }
+
+  /* Vier blokjes, één per sessie: afgerond (gevuld), bezig (half) of nog te gaan (leeg). */
+  .pomodoro__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    inline-size: min(100%, 14rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pomodoro__step {
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background: var(--color-chart-track);
+    transition: background-color var(--duration-base) var(--ease-out);
+
+    &[data-status='klaar'] {
+      background: var(--color-brand-primary);
+    }
+
+    &[data-status='bezig'] {
+      background: color-mix(in oklab, var(--color-brand-primary) 45%, var(--color-chart-track));
+    }
+  }
+
+  .pomodoro__next {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .pomodoro__time {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pomodoro__phase {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .pomodoro__actions {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .pomodoro__help {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    text-align: center;
+  }
+}

@@ -1,0 +1,138 @@
+@layer components {
+  .inbox {
+    display: grid;
+    grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 64rem) {
+    .inbox {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .panel-shell {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .inbox__detail {
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .inbox__items {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .inbox-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-3);
+    inline-size: 100%;
+    padding: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    text-align: start;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .inbox-item:hover {
+    background: var(--color-surface-hover);
+  }
+
+  /* Het geopende bericht: gekleurd vlak én aria-current. */
+  .inbox-item[aria-current='true'] {
+    background: var(--color-brand-subtle);
+  }
+
+  .inbox-item__content {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .inbox-item .message__avatar {
+    background: var(--color-brand-subtle);
+    color: var(--color-brand-subtle-text);
+  }
+
+  .inbox-item[data-read='true'] .message__avatar {
+    background: var(--color-surface-inset);
+    color: var(--color-text-secondary);
+  }
+
+  .inbox-item[data-read='true'] .message__sender,
+  .inbox-item[data-read='true'] .message__subject {
+    font-weight: var(--weight-regular);
+    color: var(--color-text-secondary);
+  }
+
+  .inbox__subject {
+    font-size: var(--text-xl);
+  }
+
+  .inbox__from {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    /* Even veel ruimte boven en onder de lijn: onder de lijn staat de gap van .inbox__detail. */
+    padding-block-end: var(--space-5);
+    border-block-end: var(--border-width) solid var(--color-border-default);
+  }
+
+  .inbox__from p {
+    display: grid;
+  }
+
+  .inbox__name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .inbox__when {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+  }
+
+  .inbox__body {
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: 60ch;
+  }
+
+  .inbox__attachment {
+    display: inline-flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-self: start;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inset);
+  }
+
+  .inbox__file {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .inbox__size {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+  }
+
+  .inbox__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

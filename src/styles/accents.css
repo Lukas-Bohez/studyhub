@@ -1,0 +1,34 @@
+/* Eén plek die een accentnaam (blue, green, ...) omzet naar twee variabelen.
+   Componenten gebruiken enkel --accent-bg en --accent-text, zodat een nieuw vak met
+   een andere kleur geen extra CSS nodig heeft. */
+@layer base {
+  [data-accent='blue'] {
+    --accent-bg: var(--color-course-blue-bg);
+    --accent-text: var(--color-course-blue-text);
+  }
+
+  [data-accent='green'] {
+    --accent-bg: var(--color-course-green-bg);
+    --accent-text: var(--color-course-green-text);
+  }
+
+  [data-accent='purple'] {
+    --accent-bg: var(--color-course-purple-bg);
+    --accent-text: var(--color-course-purple-text);
+  }
+
+  [data-accent='orange'] {
+    --accent-bg: var(--color-course-orange-bg);
+    --accent-text: var(--color-course-orange-text);
+  }
+
+  [data-accent='teal'] {
+    --accent-bg: var(--color-course-teal-bg);
+    --accent-text: var(--color-course-teal-text);
+  }
+
+  [data-accent='brand'] {
+    --accent-bg: var(--color-brand-subtle);
+    --accent-text: var(--color-brand-subtle-text);
+  }
+}

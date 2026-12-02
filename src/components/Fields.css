@@ -1,0 +1,337 @@
+/* Formulieren, keuzevakjes en de weg terug. Native CSS-nesting: een regel voor een onderdeel staat bij dat onderdeel. */
+@layer components {
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    inline-size: fit-content;
+    min-block-size: 2rem;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-brand-subtle-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Een formulier is één kolom, met een leesbare breedte. */
+  .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    max-inline-size: 40rem;
+  }
+
+  .form__row {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    align-content: start;
+    min-inline-size: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .field__label {
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .field__required {
+    color: var(--color-status-error-text);
+  }
+
+  .field__hint {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+  }
+
+  .field__error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-status-error-text);
+  }
+
+  .field__input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border-control);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    transition: border-color var(--duration-fast) var(--ease-out);
+
+    &::placeholder {
+      color: var(--color-text-tertiary);
+    }
+
+    &:hover {
+      border-color: var(--color-text-tertiary);
+    }
+
+    /* Pas na de eerste interactie: :user-invalid toont een fout niet al bij het openen van het formulier. */
+    &:user-invalid,
+    &[aria-invalid='true'] {
+      border-color: var(--color-status-error-text);
+      border-width: var(--border-width-focus);
+    }
+
+    &:disabled {
+      background: var(--color-surface-inset);
+      color: var(--color-text-tertiary);
+    }
+  }
+
+  .field__input--area {
+    resize: vertical;
+    min-block-size: 8rem;
+    line-height: 1.5;
+  }
+
+  /* Dropdown in een formulier: even breed en hoog als de andere velden. De basisstijl van .select
+     (Lists.css) is een compact filter van 10,5rem; hier overschrijven we dat voor volle breedte. */
+  .field .select {
+    display: block;
+  }
+
+  .field .select__input {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding-inline: var(--space-4) var(--space-7);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+
+    &:user-invalid,
+    &[aria-invalid='true'] {
+      border-color: var(--color-status-error-text);
+      border-width: var(--border-width-focus);
+    }
+  }
+
+  .field .select__icon {
+    inset-inline-end: var(--space-4);
+  }
+
+  /* Bestandskiezer: de standaardknop van de browser is grijs en klein. Zelfde look als de andere knoppen. */
+  .field__input[type='file'] {
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+
+    &::file-selector-button {
+      margin-inline-end: var(--space-3);
+      padding: var(--space-2) var(--space-4);
+      border: var(--border-width) solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-inset);
+      color: var(--color-text-primary);
+      font: inherit;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    &:hover::file-selector-button {
+      background: var(--color-surface-hover);
+    }
+  }
+
+  /* Een veld met een fout krijgt ook een gekleurde rand rond het hele blok: een tweede signaal naast de tekst. */
+  .field:has(:user-invalid) .field__label {
+    color: var(--color-status-error-text);
+  }
+
+  /* Keuzevakjes: een radio is rond, een checkbox is een afgerond vierkant. Zo zie je het verschil zonder te lezen. */
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 2.5rem;
+    cursor: pointer;
+  }
+
+  .choice__text {
+    font-size: var(--text-base);
+  }
+
+  .choice__input {
+    appearance: none;
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    border: var(--border-width-focus) solid var(--color-text-tertiary);
+    background: var(--color-surface-card);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--color-brand-primary);
+    }
+
+    &:checked {
+      border-color: var(--color-brand-primary);
+      background: var(--color-brand-primary);
+    }
+  }
+
+  .choice__input--check {
+    border-radius: calc(var(--radius-sm) / 2);
+
+    /* Het vinkje is een tweede vorm in de box: zonder kleur zie je nog of hij aan staat. */
+    &:checked {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 L6.5 11.5 L12.5 5'/%3E%3C/svg%3E");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100%;
+    }
+  }
+
+  .choice__input--radio {
+    border-radius: var(--radius-full);
+
+    &:checked {
+      background: radial-gradient(
+        circle,
+        var(--color-brand-on-primary) 0 28%,
+        var(--color-brand-primary) 32%
+      );
+    }
+  }
+
+  .field--check {
+    gap: var(--space-1);
+  }
+
+  /* Een melding die zichzelf toont en weer verdwijnt (zie Toast.jsx). Hij staat in de top layer (popover). */
+  .toast {
+    inset: auto auto var(--space-5) 50%;
+    translate: -50% 0;
+    margin: 0;
+    max-inline-size: min(32rem, calc(100vi - var(--space-6)));
+    padding: var(--space-3) var(--space-5);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-text-primary);
+    color: var(--color-background-canvas);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+    opacity: 1;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+
+    /* @starting-style: de beginstand van een element dat net verschijnt, zodat het kan animeren vanuit "niets". */
+    @starting-style {
+      opacity: 0;
+      translate: -50% 1rem;
+    }
+
+    &:not(:popover-open) {
+      opacity: 0;
+      translate: -50% 1rem;
+    }
+  }
+
+  /* Een bevestiging in een echt <dialog>: het toetsenbord blijft in het venster en Escape sluit het. */
+  .dialog {
+    inline-size: min(28rem, calc(100vi - var(--space-6)));
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      scale var(--duration-base) var(--ease-out),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &:not([open]) {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &::backdrop {
+      background: rgb(15 23 42 / 0.5);
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+  }
+
+  .dialog__title {
+    font-size: var(--text-lg);
+  }
+
+  .dialog__text {
+    margin-block: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+
+  .button--danger {
+    border-color: transparent;
+    background: var(--color-status-error-text);
+    color: var(--color-brand-on-primary);
+
+    &:hover {
+      border-color: transparent;
+      background: var(--color-status-error-text);
+      opacity: 0.9;
+    }
+  }
+}
+
+/* Wie weinig beweging wil, krijgt geen beweging: de melding en het venster verschijnen meteen. */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .dialog {
+    transition-duration: 0.01ms;
+  }
+}

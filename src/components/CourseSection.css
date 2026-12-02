@@ -1,0 +1,142 @@
+@layer components {
+  .courses {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-block-start: var(--space-5);
+  }
+
+  .courses__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .courses__title {
+    font-size: var(--text-xl);
+  }
+
+  /* Zoals in Figma: op desktop is "Alle vakken" een knop met rand, op mobiel een gewone link,
+     en de titel is op mobiel kleiner (18 px in plaats van 22 px). */
+  @media (min-width: 52rem) {
+    .courses__link {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-2) var(--space-4);
+      border: var(--border-width) solid var(--color-border-default);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-card);
+      color: var(--color-text-primary);
+
+      &:hover {
+        border-color: var(--color-border-strong);
+        background: var(--color-surface-hover);
+        text-decoration: none;
+      }
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .courses__title {
+      font-size: var(--text-lg);
+    }
+  }
+
+  .tabs {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  /* 35 px hoog zoals de Tab in Figma: regel 21 + 2 × 6 + onderlijn 2. */
+  .tab {
+    min-block-size: 2.1875rem;
+    padding: 0.375rem var(--space-3);
+    border: 0;
+    border-block-end: var(--border-width-focus) solid transparent;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .tab:hover {
+    color: var(--color-text-primary);
+  }
+
+  /* Actief: onderlijning én vet, niet enkel kleur. */
+  .tab[aria-pressed='true'] {
+    border-block-end-color: var(--color-brand-primary);
+    color: var(--color-text-primary);
+    font-weight: var(--weight-semibold);
+  }
+
+  .courses__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5);
+    /* Elke kaart is zo hoog als zijn inhoud, zoals in Figma (229 en 207 px). Zonder dit worden
+       alle kaarten in een rij even hoog gerekt en wijkt de site af van het ontwerp. */
+    align-items: start;
+
+    /* Vanaf een breed scherm vier gelijke kolommen die de volle breedte vullen, zoals in Figma
+       (4 kaarten van 262 px op 1440 px). auto-fill maakte er op een breder scherm 5 of 6 kolommen
+       van en liet de kaarten klein en links staan met lege ruimte rechts. */
+    @media (min-width: 85rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Naam voor de view transition: enkel de lijst wordt apart geanimeerd,
+       de rest van de pagina blijft staan. */
+    view-transition-name: course-list;
+  }
+
+  /* Elk vak is zelf een container: de kaart past zich aan zijn eigen breedte aan,
+     ook als hij ooit in een smallere kolom komt te staan. */
+  .courses__item {
+    container: course / inline-size;
+  }
+
+  .courses__empty {
+    grid-column: 1 / -1;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inset);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  /* ---- View transition: de lijst schuift een stukje en vervaagt ---- */
+  @keyframes course-out {
+    to {
+      opacity: 0;
+      translate: -1rem 0;
+    }
+  }
+
+  @keyframes course-in {
+    from {
+      opacity: 0;
+      translate: 1rem 0;
+    }
+  }
+
+  ::view-transition-old(course-list) {
+    animation: course-out var(--duration-view) var(--ease-in) both;
+  }
+
+  ::view-transition-new(course-list) {
+    animation: course-in var(--duration-view) var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}

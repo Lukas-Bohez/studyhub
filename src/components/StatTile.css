@@ -1,0 +1,55 @@
+@layer components {
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .stat__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--radius-full);
+    background: var(--accent-bg);
+    color: var(--color-stat-foreground);
+  }
+
+  /* Label, waarde en hint staan 4 px uit elkaar: het 4 px-raster, zoals in Figma (tegel 115 px hoog). */
+  .stat__text {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .stat__label {
+    font-size: var(--text-sm);
+    color: var(--color-stat-foreground);
+  }
+
+  .stat__value {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+  }
+
+  .stat__hint {
+    font-size: var(--text-xs);
+    color: var(--color-stat-foreground);
+  }
+
+  @media (max-width: 52rem) {
+    .stat {
+      padding: var(--space-3);
+    }
+
+    .stat__icon {
+      display: none;
+    }
+  }
+}

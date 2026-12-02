@@ -1,0 +1,154 @@
+@layer components {
+  .agenda {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+
+    /* Eén uur is 3,75rem hoog. Alles in het rooster rekent met deze variabele. */
+    --hour: 3.75rem;
+  }
+
+  .agenda__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .agenda__range {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .agenda__new {
+    justify-self: start;
+  }
+
+  /* ---------- Weekrooster ---------- */
+  .week {
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .week__head,
+  .week__body {
+    display: grid;
+    grid-template-columns: 3.5rem repeat(5, minmax(0, 1fr));
+  }
+
+  .week__head {
+    border-block-end: var(--border-width) solid var(--color-border-default);
+  }
+
+  .week__daylabel {
+    padding: var(--space-4) var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-align: center;
+  }
+
+  .week__daylabel[data-today='true'] {
+    background: var(--color-brand-subtle);
+    color: var(--color-brand-subtle-text);
+  }
+
+  .week__hours {
+    position: relative;
+    block-size: calc(var(--hour) * 10);
+  }
+
+  .week__hour {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    inset-block-start: calc(var(--n) * var(--hour) + 0.25rem);
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+  }
+
+  /* De uurlijnen zijn een gradient die zich elk uur herhaalt, zodat er geen 10 extra elementen nodig zijn. */
+  .week__day {
+    position: relative;
+    block-size: calc(var(--hour) * 10);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--hour) - 1px),
+      var(--color-border-default) calc(var(--hour) - 1px) var(--hour)
+    );
+  }
+
+  .week__day[data-today='true'] {
+    background-color: var(--color-brand-subtle);
+  }
+
+  .event {
+    position: absolute;
+    inset-inline: 0.25rem;
+    inset-block-start: calc(var(--start) * var(--hour) / 60);
+    block-size: calc(var(--dur) * var(--hour) / 60 - 0.125rem);
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    overflow: hidden;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--accent-bg);
+  }
+
+  .event__title {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .event__details {
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  /* ---------- Dagweergave ---------- */
+  .day-view {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .day-picker {
+    flex-wrap: wrap;
+  }
+
+  .day-view__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .day-view__title {
+    font-size: var(--text-lg);
+  }
+
+  .agenda[data-view='dag'] .week {
+    display: none;
+  }
+
+  .agenda[data-view='dag'] .day-view {
+    display: grid;
+  }
+
+  /* Mobiel: een rooster met vijf smalle kolommen is onleesbaar, dus enkel de dagweergave. */
+  @media (max-width: 52rem) {
+    .agenda .week,
+    .agenda__controls {
+      display: none;
+    }
+
+    .agenda .day-view {
+      display: grid;
+    }
+  }
+}

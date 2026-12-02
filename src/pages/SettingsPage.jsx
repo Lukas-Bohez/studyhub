@@ -1,0 +1,121 @@
+import AppLink from '../components/AppLink.jsx'
+import Icon from '../components/Icon.jsx'
+import Panel from '../components/Panel.jsx'
+import './Screens.css'
+import './SettingsPage.css'
+
+const THEMES = [
+  {
+    id: 'light',
+    value: 'light',
+    label: 'Licht',
+    hint: 'Heldere achtergrond, ideaal overdag',
+    icon: 'sun',
+  },
+  {
+    id: 'dark',
+    value: 'dark',
+    label: 'Donker',
+    hint: "Rustig voor je ogen 's avonds",
+    icon: 'moon',
+  },
+  {
+    id: 'system',
+    value: null,
+    label: 'Systeem',
+    hint: 'Volgt de instelling van je besturingssysteem',
+    icon: 'settings',
+  },
+]
+
+const PREFS = [
+  { key: 'compact', label: 'Compacte weergave', hint: 'Minder witruimte, meer inhoud per scherm' },
+  {
+    key: 'reduceMotion',
+    label: 'Animaties verminderen',
+    hint: 'Beweging beperken (net als prefers-reduced-motion)',
+  },
+  {
+    key: 'characterShortcuts',
+    label: 'Sneltoetsen met één teken',
+    hint: 'Gebruik / voor zoeken en ? voor Help',
+  },
+  {
+    key: 'notifyDeadlines',
+    label: 'Meldingen over deadlines',
+    hint: 'Toon deadlines in het meldingenscherm',
+  },
+  {
+    key: 'notifyMessages',
+    label: 'Melding bij berichten van docenten',
+    hint: 'Toon ongelezen berichten in het meldingenscherm',
+  },
+]
+
+export default function SettingsPage({ theme, onTheme, prefs, onPref, onLogout }) {
+  return (
+    <>
+      <Panel id="account" title="Account">
+        <p className="settings__hint">Je naam, e-mailadres en traject pas je aan in je profiel.</p>
+        <div className="page-actions">
+          <AppLink to="/profiel" className="button button--primary">
+            Profiel openen
+          </AppLink>
+          <button type="button" className="button" onClick={onLogout}>
+            Uitloggen
+          </button>
+        </div>
+      </Panel>
+
+      <div className="grid-panels settings-row">
+        <Panel id="thema" title="Thema">
+          <p className="settings__hint">
+            Kies hoe StudyHub eruitziet. Bij Systeem volgt het je besturingssysteem.
+          </p>
+          <fieldset className="theme-options">
+            <legend className="sr-only">Thema</legend>
+            {THEMES.map((item) => (
+              <label key={item.id} className="theme-option">
+                <input
+                  className="theme-option__input"
+                  type="radio"
+                  name="theme"
+                  value={item.id}
+                  checked={theme === item.value}
+                  onChange={() => onTheme(item.value)}
+                />
+                <Icon name={item.icon} />
+                <span className="theme-option__text">
+                  <span className="theme-option__name">{item.label}</span>
+                  <span className="theme-option__hint">{item.hint}</span>
+                </span>
+                <span className="theme-option__chosen">Gekozen</span>
+              </label>
+            ))}
+          </fieldset>
+        </Panel>
+
+        <Panel id="voorkeuren" title="Weergave en meldingen">
+          <ul className="prefs">
+            {PREFS.map((pref) => (
+              <li key={pref.key} className="pref">
+                <label className="pref__label" htmlFor={`pref-${pref.key}`}>
+                  <span className="pref__name">{pref.label}</span>
+                  <span className="pref__hint">{pref.hint}</span>
+                </label>
+                <input
+                  id={`pref-${pref.key}`}
+                  className="switch"
+                  type="checkbox"
+                  role="switch"
+                  checked={prefs[pref.key]}
+                  onChange={(event) => onPref(pref.key, event.target.checked)}
+                />
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+    </>
+  )
+}

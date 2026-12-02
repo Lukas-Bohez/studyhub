@@ -1,0 +1,135 @@
+@layer components {
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .topbar__title {
+    font-size: var(--text-2xl);
+  }
+
+  .topbar__subtitle {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .topbar__subtitle::first-letter {
+    text-transform: uppercase;
+  }
+
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-inline-size: 100%;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    inline-size: 17.5rem;
+    max-inline-size: 100%;
+    block-size: 2.5rem;
+    padding-inline: var(--space-3);
+    border: var(--border-width) solid var(--color-border-control);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .search:hover {
+    border-color: var(--color-text-tertiary);
+  }
+
+  .search__form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    inline-size: 100%;
+  }
+
+  /* :has() — de wrapper krijgt de focusring zodra zijn input de focus heeft.
+     Zonder :has() zou de ring enkel rond het kale invoerveld staan, in het kader. */
+  .search:has(.search__input:focus-visible) {
+    border-color: var(--color-border-focus);
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+  }
+
+  .search__icon {
+    flex: none;
+    color: var(--color-icon-default);
+  }
+
+  .search__input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--text-sm);
+    outline: none;
+  }
+
+  .search__input::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 1;
+  }
+
+  .icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+    color: var(--color-icon-default);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .icon-button:hover {
+    background: var(--color-surface-hover);
+  }
+
+  .icon-button[aria-pressed='true'] {
+    background: var(--color-brand-subtle);
+    color: var(--color-brand-subtle-text);
+  }
+
+  .theme-toggle > svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      rotate var(--duration-base) var(--ease-out),
+      scale var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle[aria-pressed='true'] .theme-toggle__moon,
+  .theme-toggle[aria-pressed='false'] .theme-toggle__sun {
+    opacity: 0;
+    rotate: -35deg;
+    scale: 0.65;
+  }
+
+  @media (max-width: 52rem) {
+    /* Op mobiel is de paginatitel 22 px, zoals in Figma (op desktop 28 px). */
+    .topbar__title {
+      font-size: var(--text-xl);
+    }
+
+    .topbar__actions {
+      inline-size: 100%;
+    }
+
+    .search {
+      flex: 1;
+      inline-size: auto;
+      min-inline-size: 0;
+    }
+  }
+}

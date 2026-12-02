@@ -1,0 +1,41 @@
+@layer components {
+  .ring {
+    position: relative;
+    flex: none;
+    inline-size: var(--ring-size, 5rem);
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+  }
+
+  .ring svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .ring__track,
+  .ring__value {
+    fill: none;
+  }
+
+  .ring__track {
+    stroke: var(--color-chart-track);
+  }
+
+  .ring__value {
+    stroke: var(--color-chart-series-1);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--duration-chart) var(--ease-out);
+  }
+
+  .ring__value[data-tone='3'] {
+    stroke: var(--color-chart-series-3);
+  }
+
+  .ring__label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+  }
+}

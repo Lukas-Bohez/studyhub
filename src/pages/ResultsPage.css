@@ -1,0 +1,52 @@
+@layer components {
+  .results-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem);
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 64rem) {
+    .results-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .credits {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-4);
+  }
+
+  .credits__value {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+  }
+
+  .credits__of {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .credits__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  .results-table {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .results-table__title {
+    font-size: var(--text-lg);
+  }
+
+  /* Onder het doel: vet én met tekst, niet enkel een kleur. */
+  .table td[data-below='true'] {
+    color: var(--color-status-error-text);
+    font-weight: var(--weight-semibold);
+  }
+}

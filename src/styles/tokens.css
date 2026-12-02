@@ -1,0 +1,253 @@
+/* ============================================================
+   STUDYHUB — DESIGN TOKENS
+   Twee lagen, zoals in het Figma-bestand (Atlassian-model):
+     Laag 1 = base tokens     -> ruwe waarden, geen betekenis   (--indigo-600)
+                                 Figma: collectie "Base / Primitives"
+     Laag 2 = design tokens   -> betekenis, verwijst naar laag 1 (--color-brand-primary)
+                                 Figma: collectie "Semantic / Theme" (modes Light en Dark)
+
+   Componenten gebruiken ALLEEN laag 2. Zo verander je het thema op één plek.
+   De namen volgen Figma: brand/primary wordt --color-brand-primary.
+   Licht en donker staan in één regel via light-dark(licht, donker).
+   ============================================================ */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  /* ---------- LAAG 1: BASE TOKENS ---------- */
+  :root {
+    --neutral-black: #000000;
+    --neutral-0: #ffffff;
+    --neutral-50: #f8fafc;
+    --neutral-100: #f1f5f9;
+    --neutral-200: #e2e8f0;
+    --neutral-300: #cbd5e1;
+    --neutral-400: #94a3b8;
+    --neutral-500: #64748b;
+    /* 550: tussenstap, gemeten nodig. #64748b haalde 4,34:1 op neutral-100 (nodig: 4,5). */
+    --neutral-550: #5b6b82;
+    --neutral-600: #475569;
+    --neutral-700: #334155;
+    --neutral-750: #242e42;
+    --neutral-800: #1e293b;
+    --neutral-900: #0f172a;
+    --neutral-950: #0b0f17;
+    --slate-850: #192a42;
+
+    --blue-100: #dbeafe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-950: #172554;
+
+    --indigo-50: #eef2ff;
+    --indigo-300: #a5b4fc;
+    --indigo-400: #818cf8;
+    --indigo-600: #4f46e5;
+    --indigo-700: #4338ca;
+    --indigo-950: #1e1b4b;
+
+    --green-100: #dcfce7;
+    --green-300: #86efac;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --green-950: #052e16;
+
+    --purple-100: #f3e8ff;
+    --purple-300: #d8b4fe;
+    --purple-400: #c084fc;
+    --purple-600: #9333ea;
+    --purple-700: #7e22ce;
+    --purple-950: #3b0764;
+
+    --teal-100: #ccfbf1;
+    --teal-300: #5eead4;
+    --teal-400: #2dd4bf;
+    --teal-600: #0d9488;
+    --teal-700: #0f766e;
+    --teal-950: #042f2e;
+
+    --orange-100: #ffedd5;
+    --orange-300: #fdba74;
+    --orange-400: #fb923c;
+    --orange-600: #ea580c;
+    --orange-700: #c2410c;
+    --orange-950: #431407;
+
+    --amber-50: #fffbeb;
+    --amber-400: #fbbf24;
+    --amber-600: #d97706;
+    --amber-950: #451a03;
+
+    --red-50: #fef2f2;
+    --red-400: #f87171;
+    --red-600: #dc2626;
+    --red-700: #b91c1c;
+    --red-950: #450a0a;
+
+    --score-blue-dark: #292d4e;
+    --score-blue-edge: #737fc3;
+    --score-green-dark: #203526;
+    --score-green-edge: #568f69;
+    --score-purple-dark: #342541;
+    --score-purple-edge: #9c77c6;
+    --score-orange-dark: #3b2a1c;
+    --score-orange-edge: #b97745;
+
+    --segment-fill-light: #e1e6f8;
+    --segment-fill-dark: #343f61;
+    --segment-border-light: #6e79a1;
+    --segment-border-dark: #9ba9d5;
+    --segment-text-light: #2a3658;
+    --segment-text-dark: #e5eaff;
+
+    /* Schaal op een 8px-grid. Basiseenheid 8px = 0.5rem, dus alles schaalt met de
+       lettergrootte van de gebruiker. */
+    --space-0: 0;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+
+    --border-width: 1px;
+    --border-width-focus: 2px;
+
+    /* Type scale (Figma: text/xs ... text/3xl), in rem */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.75rem;
+    --text-3xl: 2.25rem;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    --font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Beweging. Openen en verschijnen: ease-out (snel starten, zacht landen).
+       Sluiten en verdwijnen: ease-in (snel uit de weg). Nooit linear. */
+    --duration-fast: 120ms;
+    --duration-base: 250ms;
+    --duration-chart: 450ms;
+    --duration-view: 300ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  /* ---------- LAAG 2: DESIGN TOKENS (semantisch, licht en donker) ---------- */
+  :root {
+    color-scheme: light dark;
+
+    --color-background-canvas: light-dark(var(--neutral-50), var(--neutral-950));
+    --color-background-sidebar: light-dark(var(--neutral-0), var(--neutral-950));
+    --color-surface-card: light-dark(var(--neutral-0), var(--neutral-900));
+    --color-surface-inset: light-dark(var(--neutral-100), var(--neutral-900));
+    --color-surface-hover: light-dark(var(--neutral-100), var(--neutral-800));
+
+    --color-border-default: light-dark(var(--neutral-200), var(--neutral-700));
+    --color-border-strong: light-dark(var(--neutral-300), var(--neutral-600));
+    /* De rand van een invoerveld of zoekbalk: minstens 3:1
+       tegen de achtergrond (WCAG 1.4.11). neutral-300 gaf 1,5:1 en neutral-200 gaf 1,2:1. Figma: border/control. */
+    --color-border-control: light-dark(var(--neutral-500), var(--neutral-500));
+    --color-border-focus: light-dark(var(--blue-500), var(--blue-400));
+
+    --color-text-primary: light-dark(var(--neutral-900), var(--neutral-50));
+    --color-text-secondary: light-dark(var(--neutral-600), var(--neutral-300));
+    --color-text-tertiary: light-dark(var(--neutral-550), var(--neutral-400));
+    --color-stat-foreground: light-dark(
+      rgb(from var(--neutral-black) r g b / 70%),
+      rgb(from var(--neutral-0) r g b / 70%)
+    );
+    --color-icon-default: light-dark(var(--neutral-600), var(--neutral-300));
+
+    --color-brand-primary: light-dark(var(--indigo-600), var(--indigo-400));
+    --color-brand-primary-hover: light-dark(var(--indigo-700), var(--indigo-300));
+    --color-brand-on-primary: light-dark(var(--neutral-0), var(--neutral-950));
+    --color-brand-subtle: light-dark(var(--indigo-50), var(--indigo-950));
+    --color-brand-subtle-text: light-dark(var(--indigo-700), var(--indigo-300));
+
+    --color-status-success-text: light-dark(var(--green-700), var(--green-300));
+    --color-status-success-bg: light-dark(var(--green-100), var(--green-950));
+    --color-status-info-text: light-dark(var(--blue-700), var(--blue-400));
+    --color-status-info-bg: light-dark(var(--blue-100), var(--neutral-800));
+    --color-status-warning-text: light-dark(var(--amber-600), var(--amber-400));
+    --color-status-warning-bg: light-dark(var(--amber-50), var(--amber-950));
+    --color-status-error-text: light-dark(var(--red-700), var(--red-400));
+    --color-status-error-bg: light-dark(var(--red-50), var(--red-950));
+
+    --color-course-blue-bg: light-dark(var(--blue-100), var(--blue-950));
+    --color-course-blue-text: light-dark(var(--blue-700), var(--blue-300));
+    --color-course-green-bg: light-dark(var(--green-100), var(--green-950));
+    --color-course-green-text: light-dark(var(--green-700), var(--green-300));
+    --color-course-purple-bg: light-dark(var(--purple-100), var(--purple-950));
+    --color-course-purple-text: light-dark(var(--purple-700), var(--purple-300));
+    --color-course-orange-bg: light-dark(var(--orange-100), var(--orange-950));
+    --color-course-orange-text: light-dark(var(--orange-700), var(--orange-300));
+    --color-course-teal-bg: light-dark(var(--teal-100), var(--teal-950));
+    --color-course-teal-text: light-dark(var(--teal-700), var(--teal-300));
+
+    --color-chart-series-1: light-dark(var(--indigo-600), var(--indigo-400));
+    --color-chart-series-2: light-dark(var(--teal-600), var(--teal-400));
+    --color-chart-series-3: light-dark(var(--orange-600), var(--orange-400));
+    --color-chart-series-4: light-dark(var(--purple-600), var(--purple-400));
+    --color-chart-track: light-dark(var(--neutral-200), var(--neutral-700));
+    --color-chart-score-series-1: light-dark(var(--blue-100), var(--score-blue-dark));
+    --color-chart-score-edge-1: var(--score-blue-edge);
+    --color-chart-score-series-2: light-dark(var(--green-100), var(--score-green-dark));
+    --color-chart-score-edge-2: var(--score-green-edge);
+    --color-chart-score-series-3: light-dark(var(--purple-100), var(--score-purple-dark));
+    --color-chart-score-edge-3: var(--score-purple-edge);
+    --color-chart-score-series-4: light-dark(var(--orange-100), var(--score-orange-dark));
+    --color-chart-score-edge-4: var(--score-orange-edge);
+    --color-chart-score-track: light-dark(var(--neutral-100), var(--neutral-750));
+    --color-chart-target-line: light-dark(var(--slate-850), var(--neutral-100));
+
+    --color-segment-selected-fill: light-dark(var(--segment-fill-light), var(--segment-fill-dark));
+    --color-segment-selected-border: light-dark(
+      var(--segment-border-light),
+      var(--segment-border-dark)
+    );
+    --color-segment-selected-text: light-dark(var(--segment-text-light), var(--segment-text-dark));
+
+    --color-state-disabled-bg: light-dark(var(--neutral-100), var(--neutral-900));
+    --color-state-disabled-text: light-dark(var(--neutral-600), var(--neutral-300));
+  }
+
+  /* Voorkeuren uit Instellingen (data-attributen op <html>, gezet in App.jsx).
+     Compact: kleinere afstanden. Beweging verminderen: alle duren bijna nul. */
+  :root[data-density='compact'] {
+    --space-4: 0.75rem;
+    --space-5: 1rem;
+    --space-6: 1.5rem;
+  }
+
+  :root[data-motion='reduced'] {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-chart: 0.01ms;
+    --duration-view: 0.01ms;
+  }
+
+  /* Alleen als de gebruiker zelf een thema kiest, pinnen we het schema vast.
+     Zonder keuze beslist het besturingssysteem. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}
