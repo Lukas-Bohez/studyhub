@@ -27,7 +27,7 @@ De overige projectonderdelen staan op de volgende plaatsen.
 
 ## Motion live tonen
 
-Begin op [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met de muis op **Ongelezen berichten** staan en wijs het opveren van het icoon aan. Kies daarna **Advanced Full Stack Development** in **Deadlines → Vak**. Wijs aan hoe alleen de lijst overgaat en de teller verandert naar **1 van 4 deadlines**. Deze twee handelingen laten je de CSS-keyframes van de boop en de snapshots van de View Transition afzonderlijk tonen.
+Begin op [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met de muis op **Ongelezen berichten** staan en wijs het opveren van het icoon aan. Kies daarna **Advanced Full Stack Development** in **Deadlines → Vak**. Wijs aan hoe de kaart met de lijst meeschuift en de teller verandert naar **1 van 4 deadlines**. Deze twee handelingen laten je de CSS-keyframes van de boop en de snapshots van de View Transition afzonderlijk tonen.
 
 | Handeling | Verwacht resultaat | Broncode |
 | --- | --- | --- |

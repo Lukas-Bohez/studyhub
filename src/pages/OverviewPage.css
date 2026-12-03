@@ -103,11 +103,33 @@
     .overview .course-card:focus-visible {
       outline-offset: calc(-1 * var(--border-width-focus));
     }
+
+    :root:active-view-transition-type(deadline-filter) #resultaten {
+      view-transition-name: deadline-next-panel;
+    }
+  }
+
+  ::view-transition-group(deadline-next-panel) {
+    animation-duration: var(--duration-view);
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(deadline-next-panel) {
+    display: none;
+  }
+
+  ::view-transition-new(deadline-next-panel) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   @media (max-width: 52rem) {
     .overview {
       gap: var(--space-4);
+    }
+
+    :root:active-view-transition-type(deadline-filter)::view-transition {
+      clip-path: inset(0 0 var(--mobile-nav-height, 4.9375rem));
     }
   }
 }
