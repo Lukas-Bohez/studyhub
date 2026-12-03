@@ -32,6 +32,12 @@
     position: relative;
   }
 
+  .stat .stretched-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+  }
+
   .course-card:has(.stretched-link:hover),
   .deadline:has(.stretched-link:hover),
   .exam:has(.stretched-link:hover),
@@ -52,10 +58,6 @@
     &:hover {
       text-decoration: underline;
     }
-  }
-
-  .search__form {
-    display: contents;
   }
 
   a.icon-button {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   agenda as todayAgenda,
   courseDetails,
@@ -17,7 +17,7 @@ import {
 } from './data.js'
 import { formatDue, initialsOf, isPast, matchesAll } from './format.js'
 import { Navigate, Route, Routes } from 'react-router'
-import { paths, SCREENS, usePageRoute, useViewNavigate } from './router.js'
+import { paths, SCREENS, updateView, usePageRoute, useViewNavigate } from './router.js'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
 import Toast from './components/Toast.jsx'
@@ -84,10 +84,12 @@ function readScoreTarget() {
 export default function App() {
   const route = usePageRoute()
   const navigate = useViewNavigate()
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(route.query.q ?? '')
   const [scoreTarget, setScoreTarget] = useState(readScoreTarget)
   // null = volg het besturingssysteem; 'light' of 'dark' = eigen keuze van de gebruiker
   const [theme, setTheme] = useState(null)
+  const [themeBop, setThemeBop] = useState(0)
+  const requestedTheme = useRef(theme)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(prefersDark).matches)
   const [prefs, setPrefs] = useState(defaultPrefs)
   const [profile, setProfile] = useState({
@@ -121,7 +123,7 @@ export default function App() {
   }, [])
 
   // Voorkeuren komen als data-attributen op <html>; tokens.css en global.css doen de rest.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement
     if (theme) root.dataset.theme = theme
     else delete root.dataset.theme
@@ -130,11 +132,27 @@ export default function App() {
   }, [theme, prefs])
 
   const isDark = theme ? theme === 'dark' : systemDark
-  const toggleTheme = () =>
-    setTheme((current) => {
-      const currentIsDark = current ? current === 'dark' : window.matchMedia(prefersDark).matches
-      return currentIsDark ? 'light' : 'dark'
-    })
+  const changeTheme = (next, control, bop = false) => {
+    if (requestedTheme.current === next) return
+    requestedTheme.current = next
+    const root = document.documentElement
+    const { left, top, width, height } = control.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    root.style.setProperty('--theme-origin', `${x}px ${y}px`)
+    root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`)
+    updateView(() => {
+      if (requestedTheme.current !== next) return
+      setTheme(next)
+      if (bop) setThemeBop((value) => value + 1)
+    }, 'theme')
+  }
+  const toggleTheme = (event) => {
+    const current = requestedTheme.current
+    const dark = current === null ? systemDark : current === 'dark'
+    changeTheme(dark ? 'light' : 'dark', event.currentTarget, true)
+  }
   const student = useMemo(
     () => ({
       ...initialStudent,
@@ -579,7 +597,7 @@ export default function App() {
     instellingen: (
       <SettingsPage
         theme={theme}
-        onTheme={setTheme}
+        onTheme={changeTheme}
         prefs={prefs}
         onPref={setPref}
         onLogout={logout}
@@ -616,10 +634,15 @@ export default function App() {
         <Topbar
           title={meta.title}
           subtitle={meta.subtitle}
-          query={query}
-          onQuery={setQuery}
-          onSearch={() => navigate(paths.zoek(query))}
+          search={{
+            query,
+            onQuery: setQuery,
+            onSearch: () => navigate(paths.zoek(query.trim())),
+            tasks,
+            messages: inbox,
+          }}
           isDark={isDark}
+          themeBop={themeBop}
           onToggleTheme={toggleTheme}
           unread={unreadNotifications}
         />

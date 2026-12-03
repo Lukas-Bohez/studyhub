@@ -88,9 +88,9 @@
     @media (min-width: 85rem) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+  }
 
-    /* Naam voor de view transition: enkel de lijst wordt apart geanimeerd,
-       de rest van de pagina blijft staan. */
+  :root:active-view-transition-type(course-list) .courses__list {
     view-transition-name: course-list;
   }
 

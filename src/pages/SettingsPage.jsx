@@ -82,7 +82,7 @@ export default function SettingsPage({ theme, onTheme, prefs, onPref, onLogout }
                   name="theme"
                   value={item.id}
                   checked={theme === item.value}
-                  onChange={() => onTheme(item.value)}
+                  onChange={(event) => onTheme(item.value, event.currentTarget.closest('label'))}
                 />
                 <Icon name={item.icon} />
                 <span className="theme-option__text">
