@@ -1,0 +1,37 @@
+# StudyHub — Requirements en demonstratie
+
+[Live demo](https://lukas-bohez.github.io/studyhub/) · [Figma-bestand](https://github.com/Lukas-Bohez/studyhub/releases/latest/download/StudyHub.fig) · [Portfolio-case](portfolio.md)
+
+## Waar alles staat
+
+| Onderdeel | Waar je het ziet | Keuze en bewijs |
+| --- | --- | --- |
+| 1. Doelgroep en designchecklist | Figma **Cover & doelgroep**, **Typography** en **Desktop → Overzicht** | De cover introduceert Noor en de drie vragen waarop ze snel een antwoord nodig heeft. Op Overzicht krijgen lessen, deadlines en punten voorrang. De interface heeft een neutrale grijsbasis, blauwe accenten, Inter-tekststijlen, een 4px-ruimtebasis en één stijl voor SVG-iconen. |
+| 2. Figma-variabelen | **Variables → Base / Primitives** en **Semantic / Theme** | Primitives leveren kleurwaarden. Semantische aliassen bepalen hun functie. Wissel op een frame via **Apply variable mode → Semantic / Theme** tussen Light en Dark. Er zijn ook variabelen voor typografie, ruimte, radius en randen. |
+| 3. Figma-structuur | **Componenten**, **Typography** en **Focusstaten** | Open bijvoorbeeld Nav Item of Button. Toon een variant, een instance met aanpasbare eigenschappen en een lokale tekststijl. De laagnamen beschrijven de functie van de inhoud. |
+| 4. Auto Layout | **Desktop** en **Mobiel** | Selecteer op Overzicht een frame, een kaart en een rij. Toon Fill/Hug, padding en gap. Bekijk hoe de kaarten in de mobiele versie onder elkaar passen. |
+| 5. Afwerking en verplichte inhoud | [Overzicht](https://lukas-bohez.github.io/studyhub/#/) en Figma **Focusstaten** | Overzicht heeft actieve navigatie, een zoekveld, verschillende soorten kaarten en een eigen SVG-grafiek. Kaarten gebruiken tekst of iconen naast kleur voor status. Focusstaten toont 17 bedieningselementen in beide thema’s. |
+| 6. Toegankelijkheid | Zoekbalk, [Nieuwe opdracht](https://lukas-bohez.github.io/studyhub/#/opdrachten/nieuw), [Studieplanning](https://lukas-bohez.github.io/studyhub/#/planning) | De skiplink is de eerste Tab-stop. Toon focus, formulierfouten en leesbare grafiekwaarden. Test 200% tekstvergroting. Gebruik in beide thema’s WCAG AA als contrastgrens. |
+| 7. CSS-variabelen en thema | [`tokens.css`](../src/styles/tokens.css) en [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) | Kleurprimitives en semantische variabelen spiegelen Figma. `light-dark()` volgt het actieve kleurenschema. **Systeem** volgt de systeemvoorkeur. De maanknop biedt een handmatige keuze. |
+| 8. React, responsiviteit en grid | [`App.css`](../src/App.css) en [`data.js`](../src/data.js) | CSS Grid verdeelt zijbalk, inhoud en kaarten. Op mobiel verschijnen een tabbalk en compacte kaarten. Fictieve gegevens staan in een apart bestand. De app deelt componenten voor panelen, formulieren en links. |
+| 9. Twee micro-interacties | [Resultaten](https://lukas-bohez.github.io/studyhub/#/resultaten) en [Studieplanning](https://lukas-bohez.github.io/studyhub/#/planning) | Week/Semester verandert de SVG-staven in 450 ms en werkt de beschrijving bij. Een weekdoel aanvinken tekent de check in 250 ms via `stroke-dashoffset` en werkt teller en ring bij. |
+| 10. Twee CSS-features | [`Panel.css`](../src/components/Panel.css), [`Lists.css`](../src/components/Lists.css) en [`GoalsCard.css`](../src/components/GoalsCard.css) | Een container query zet in **Vandaag** het lessoortlabel bij een kaartbreedte onder `18rem` op een eigen rij. `:has()` past de taakrij aan bij een aangevinkte checkbox en geeft de zoekwrapper focus zodra de invoer toetsenbordfocus krijgt. |
+
+De overige projectonderdelen staan op de volgende plaatsen.
+
+- **Inspiratie.** De openbare Figma-pagina vermeldt de ontwerpen van Sofie Buur en Shifat Jahid en de bijbehorende ontwerpkeuzes. De [portfolio-case](portfolio.md#inspiratie) linkt naar de oorspronkelijke publicaties.
+- **SVG.** De scoregrafiek heeft een beschrijving. In Studieplanning staan bij de tweede eigen SVG-grafiek de leesbare dagen en uren. Zie [`ScoreChart.jsx`](../src/components/ScoreChart.jsx) en [`PlanningPage.jsx`](../src/pages/PlanningPage.jsx).
+- **Prototype.** Open de pagina **Desktop** of **Mobiel** in Figma Present. Wissel van thema, verander Week/Semester in Resultaten en vink een weekdoel af in Studieplanning.
+- De [favicon](../public/favicon.svg) past de kleur aan op basis van `prefers-color-scheme`.
+- De [README](../README.md) bevat de startcommando’s en beschrijft de werkende formulieren, validatie, zoekinteractie en responsiviteit in React.
+
+## Motion live tonen
+
+| Handeling | Verwacht resultaat | Broncode |
+| --- | --- | --- |
+| Typ `wireframe` bij [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met Tab naar een resultaat, gebruik Esc om terug te keren of druk Enter voor de resultatenpagina. | De opdracht en het bericht komen in een zoekpaneel in beeld. De rijen verschijnen in 220 ms. Enter start de native paginaovergang. | [`QuickSearch.jsx`](../src/components/QuickSearch.jsx) en [`Topbar.css`](../src/components/Topbar.css) |
+| Klik op de maan of zon. | Het nieuwe thema ontvouwt in 520 ms vanuit de knop met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait en veert kort op in 360 ms. | [`App.css`](../src/App.css), [`Topbar.css`](../src/components/Topbar.css) en [`tokens.css`](../src/styles/tokens.css) |
+| Maak de zoekbalk leeg en open onder Mijn vakken een vakkaart. | Kaart en detailpaneel delen `view-transition-name: course-card`. De kaart groeit uit tot het detail in 420 ms met `cubic-bezier(0.2, 0.8, 0.2, 1)`. | [`CourseCard.jsx`](../src/components/CourseCard.jsx), [`Screens.css`](../src/pages/Screens.css) en [`router.js`](../src/router.js) |
+| Zet in [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) **Animaties verminderen** aan en herhaal de handelingen. | De inhoud en status veranderen direct. De systeemvoorkeur voor minder beweging wordt ook gevolgd. | [`router.js`](../src/router.js) en [`tokens.css`](../src/styles/tokens.css) |
+
+Open in Chromium **DevTools → More tools → Animations** en kies 10% of 25% vóór je op de maanknop of vakkaart klikt. Bekijk de animatienamen `theme-reveal`, `theme-bop` en `course-card`. De duur bepaalt hoeveel tijd een overgang krijgt. De easing bepaalt hoe het tempo tijdens die duur verandert.

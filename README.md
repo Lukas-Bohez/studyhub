@@ -4,6 +4,8 @@ StudyHub helpt studenten met een afwijkend studietraject zien welke lessen en de
 
 [Live demo](https://lukas-bohez.github.io/studyhub/) · [GitHub](https://github.com/Lukas-Bohez/studyhub) · [MIT-licentie](LICENSE)
 
+[Portfolio-case met screenshots](docs/portfolio.md) · [Requirements en demo-stappen](docs/requirements.md)
+
 ## Opstarten
 
 Gebruik Node.js 24 LTS.
