@@ -4,7 +4,7 @@ import './StatTile.css'
 
 export default function StatTile({ accent, icon, label, value, hint, to }) {
   return (
-    <article className="stat" data-accent={accent}>
+    <article className={to ? 'stat stat--link' : 'stat'} data-accent={accent}>
       <span className="stat__icon">
         <Icon name={icon} />
       </span>
@@ -21,6 +21,7 @@ export default function StatTile({ accent, icon, label, value, hint, to }) {
         <p className="stat__value">{value}</p>
         <p className="stat__hint">{hint}</p>
       </div>
+      {to && <Icon name="arrow-left" className="stat__arrow" size={18} />}
     </article>
   )
 }

@@ -24,7 +24,7 @@
 
 - **Prioriteit op één scherm.** Vandaag, deadlines en voortgang staan boven Mijn vakken. Op mobiel stapelen die kaarten en maakt de zijbalk plaats voor een tabbalk.
 - **Gedeeld designsysteem.** De kleurprimitives staan los van semantische tokens voor tekst, achtergronden, statussen en focus. Figma en CSS gebruiken hetzelfde principe. De app volgt de systeemvoorkeur en biedt een handmatige themawissel.
-- **Beweging geeft context.** Typ `wireframe` om te zien hoe suggesties verschijnen. Open een vakkaart om de kaart te zien uitgroeien tot het detailpaneel. De themawisseling start bij de maan of zon. Bij minder beweging werkt iedere handeling direct.
+- **Beweging geeft context.** De tegel Ongelezen berichten reageert op hover en toetsenbordfocus. In Deadlines beweegt de resultatenlijst mee wanneer je een vak kiest. De vakkaart groeit uit tot het detailpaneel en de themawisseling start bij de maan of zon. Bij minder beweging werken dezelfde handelingen direct.
 - **Toegankelijkheid hoort bij de interactie.** De demo heeft zichtbare toetsenbordfocus, formulierfeedback, leesbare grafiekwaarden, semantische HTML en tekstgroottes in `rem`. In de toegankelijkheidscontrole van de motion-update zijn 21 routes in vijf combinaties van formaat en thema getest met axe.
 
 ## Screenshots

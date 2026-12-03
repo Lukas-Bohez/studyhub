@@ -26,6 +26,7 @@ export default function OverviewPage({
 }) {
   const visibleAgenda = agenda.filter((item) => matches(query, item.title, item.place, item.type))
   const featured = tasks.filter((task) => task.featured)
+  const firstUnread = messages.find((message) => !message.read)
 
   return (
     <div className="overview">
@@ -49,10 +50,10 @@ export default function OverviewPage({
         <StatTile
           accent="teal"
           icon="message"
-          to="/berichten"
+          to="/berichten?filter=unread"
           label="Ongelezen berichten"
           value={String(unread)}
-          hint="1 van een docent"
+          hint={firstUnread?.sender ?? 'Alles gelezen'}
         />
         <StatTile
           accent="green"

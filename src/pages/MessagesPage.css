@@ -43,11 +43,17 @@
     border-radius: var(--radius-sm);
     background: transparent;
     text-align: start;
-    transition: background-color var(--duration-fast) var(--ease-out);
+    transition: background-color var(--duration-hover) var(--ease-out);
   }
 
-  .inbox-item:hover {
+  .inbox-item:hover,
+  .inbox-item:focus-visible {
     background: var(--color-surface-hover);
+  }
+
+  .inbox-item:is(:hover, :focus-visible) .message__subject {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   /* Het geopende bericht: gekleurd vlak én aria-current. */

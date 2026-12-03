@@ -65,11 +65,11 @@ function canAnimateView() {
 export function updateView(update, type = 'navigation') {
   const typed = CSS.supports('selector(:active-view-transition-type(theme))')
   if (!canAnimateView() || (!typed && type !== 'navigation')) {
-    update()
+    update(false)
     return
   }
 
-  const commit = () => flushSync(update)
+  const commit = () => flushSync(() => update(true))
   const transition = document.startViewTransition(typed ? { update: commit, types: [type] } : commit)
   transition.ready.catch(() => {})
   return transition

@@ -23,14 +23,17 @@ export default function MessagesPage({
   onUnread,
   openId,
   folder: initialFolder,
+  initialFilter,
 }) {
   const [folder, setFolder] = useState(initialFolder === 'verzonden' ? 'verzonden' : 'ontvangen')
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState(initialFilter === 'unread' ? 'unread' : 'all')
   const [selectedId, setSelectedId] = useState(openId)
 
   const inFolder = messages.filter((message) => Boolean(message.sent) === (folder === 'verzonden'))
-  const visible = inFolder.filter((message) => filter === 'all' || !message.read)
-  const selected = inFolder.find((message) => message.id === selectedId) ?? inFolder[0]
+  const visible = inFolder.filter(
+    (message) => folder === 'verzonden' || filter === 'all' || !message.read,
+  )
+  const selected = inFolder.find((message) => message.id === selectedId) ?? visible[0]
 
   // Een bericht dat via de URL wordt geopend, telt meteen als gelezen.
   useEffect(() => {

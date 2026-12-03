@@ -69,7 +69,21 @@ const withDetails = (deadline) => {
 
 const todayText = 'vrijdag 30 oktober'
 const scoreTargetKey = 'studyhub.scoreTarget'
+const motionPrefsKey = 'studyhub.motion'
 const prefersDark = '(prefers-color-scheme: dark)'
+
+function readMotionPrefs() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(motionPrefsKey))
+    return {
+      ...defaultPrefs,
+      reduceMotion: saved?.reduceMotion === true,
+      slowMotion: saved?.slowMotion === true,
+    }
+  } catch {
+    return defaultPrefs
+  }
+}
 
 function readScoreTarget() {
   try {
@@ -92,7 +106,7 @@ export default function App() {
   const [themeBop, setThemeBop] = useState(0)
   const requestedTheme = useRef(theme)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(prefersDark).matches)
-  const [prefs, setPrefs] = useState(defaultPrefs)
+  const [prefs, setPrefs] = useState(readMotionPrefs)
   const [profile, setProfile] = useState({
     name: initialStudent.name,
     email: initialStudent.email,
@@ -107,6 +121,7 @@ export default function App() {
   const [prepDone, setPrepDone] = useState({})
   const [loggedIn, setLoggedIn] = useState(true)
   const [toast, setToast] = useState('')
+  const { reduceMotion, slowMotion } = prefs
 
   useEffect(() => {
     try {
@@ -115,6 +130,14 @@ export default function App() {
       // De huidige waarde blijft beschikbaar via React.
     }
   }, [scoreTarget])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(motionPrefsKey, JSON.stringify({ reduceMotion, slowMotion }))
+    } catch {
+      // De huidige waarde blijft beschikbaar via React.
+    }
+  }, [reduceMotion, slowMotion])
 
   useEffect(() => {
     const media = window.matchMedia(prefersDark)
@@ -559,12 +582,13 @@ export default function App() {
     resultaten: <ResultsPage scoreTarget={scoreTarget} onScoreTargetChange={setScoreTarget} />,
     berichten: (
       <MessagesPage
-        key={`${route.query.map}-${route.query.open}`}
+        key={`${route.query.map}-${route.query.open}-${route.query.filter}`}
         messages={messages}
         onRead={markRead}
         onUnread={markUnread}
         openId={route.query.open}
         folder={route.query.map}
+        initialFilter={route.query.filter}
       />
     ),
     'bericht-nieuw': (
