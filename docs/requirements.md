@@ -27,13 +27,17 @@ De overige projectonderdelen staan op de volgende plaatsen.
 
 ## Motion live tonen
 
+Begin op [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met de muis op **Ongelezen berichten** staan en wijs het opveren van het icoon aan. Kies daarna **Advanced Full Stack Development** in **Deadlines → Vak**. Wijs aan hoe alleen de lijst overgaat en de teller verandert naar **1 van 4 deadlines**. Deze twee handelingen laten je de CSS-keyframes van de boop en de snapshots van de View Transition afzonderlijk tonen.
+
 | Handeling | Verwacht resultaat | Broncode |
 | --- | --- | --- |
 | Typ `wireframe` bij [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met Tab naar een resultaat, gebruik Esc om terug te keren of druk Enter voor de resultatenpagina. | De opdracht en het bericht komen in een zoekpaneel in beeld. De rijen verschijnen in 320 ms. Enter start de native paginaovergang. | [`QuickSearch.jsx`](../src/components/QuickSearch.jsx) en [`Topbar.css`](../src/components/Topbar.css) |
 | Klik op de maan of zon. | Het nieuwe thema ontvouwt in 760 ms vanuit de knop met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait en veert kort op in 510 ms. | [`App.css`](../src/App.css), [`Topbar.css`](../src/components/Topbar.css) en [`tokens.css`](../src/styles/tokens.css) |
 | Maak de zoekbalk leeg en open onder Mijn vakken een vakkaart. | Kaart en detailpaneel delen `view-transition-name: course-card`. De kaart groeit uit tot het detail in 650 ms met `cubic-bezier(0.2, 0.8, 0.2, 1)`. | [`CourseCard.jsx`](../src/components/CourseCard.jsx), [`Screens.css`](../src/pages/Screens.css) en [`router.js`](../src/router.js) |
+| Ga met de muis op **Ongelezen berichten** staan of geef de tegel focus met Tab. | De tegel licht op. Het icoon veert in 510 ms omhoog en terug. Dat is de **boop** van het icoon. Open de tegel om meteen het filter **Ongelezen** te zien. | [`StatTile.css`](../src/components/StatTile.css), animatie `card-boop` |
+| Kies **Advanced Full Stack Development** bij **Deadlines → Vak** op Overzicht. | De oude resultaten schuiven omhoog en vervagen. De gefilterde lijst komt van onderen in beeld. De filter blijft op zijn plaats en het aantal verandert mee. Dat is een **View Transition** tussen twee lijsttoestanden. | [`DeadlinesCard.jsx`](../src/components/DeadlinesCard.jsx), [`Lists.css`](../src/components/Lists.css), groep `deadline-results` |
 | Zet in [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) **Animaties verminderen** aan en herhaal de handelingen. | De inhoud en status veranderen direct. De systeemvoorkeur voor minder beweging wordt ook gevolgd. | [`router.js`](../src/router.js) en [`tokens.css`](../src/styles/tokens.css) |
 
 Zet in [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) **Animaties vertragen** aan om de uitgewerkte effecten tijdens je demonstratie 65% langer te laten duren. Instellingen toont wanneer je systeem om minder beweging vraagt.
 
-Open in Chromium **DevTools → More tools → Animations** en kies 10% of 25% vóór je op de maanknop of vakkaart klikt. Bekijk de animatienamen `theme-reveal`, `theme-bop` en `course-card`. De duur bepaalt hoeveel tijd een overgang krijgt. De easing bepaalt hoe het tempo tijdens die duur verandert.
+Open in Chromium **DevTools → More tools → Animations** en kies 10% of 25%. Wijs bij de tegel `card-boop` aan en bij de deadlinefilter `deadline-results-out` en `deadline-results-in`. Toon bij de vakkaart de groep `course-card` en bij de themawissel `theme-reveal`. De duur bepaalt hoeveel tijd een overgang krijgt. De easing bepaalt hoe het tempo tijdens die duur verandert.

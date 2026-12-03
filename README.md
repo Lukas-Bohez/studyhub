@@ -38,8 +38,10 @@ Importeer [StudyHub.fig](design/StudyHub.fig) in Figma. Open Cover & doelgroep v
 - **Zoeken.** Typ `wireframe` in de zoekbalk. Het snelle zoekpaneel en de nieuwe rijen verschijnen in 320 ms. Met Tab ga je naar een resultaat, met Esc terug naar de invoer en met Enter naar de volledige resultaten via een native paginaovergang.
 - **Thema.** Klik op de maan of zon. De browser toont de nieuwe weergave in een cirkel die in 760 ms vanuit de knop groeit met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait, veert 13% op en landt in 510 ms.
 - **Vakdetail.** Open vanaf Overzicht een vak. Kaart en detailpaneel delen `view-transition-name: course-card`. In 650 ms wordt zichtbaar hoe de kaart uitgroeit tot het detail.
+- **Deadlinefilter.** Kies bij **Deadlines → Vak** voor **Advanced Full Stack Development**. De oude lijst verdwijnt omhoog en de nieuwe schuift in 650 ms binnen. Ook de filters op **Opdrachten** gebruiken deze overgang. De native groep heet `deadline-results`.
+- **Boop.** Hover over **Ongelezen berichten** of focus de tegel met Tab. Het icoon springt op, draait een beetje en landt in 510 ms. Open de tegel om direct de ongelezen berichten te tonen.
 
-De ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)` geeft de beweging een snelle start en zachte landing. Kies **Instellingen → Animaties vertragen** om de bovenstaande animaties tijdens een demo 65% langer te laten duren. Open in Chromium DevTools **More tools → Animations** en kies 10% of 25% om `theme-reveal`, `theme-bop` en `course-card` te inspecteren. Bij **Animaties verminderen** of een systeemvoorkeur voor minder beweging wisselen inhoud en toestand direct. Instellingen toont wanneer je systeem om minder beweging vraagt.
+De ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)` geeft de beweging een snelle start en zachte landing. Kies **Instellingen → Animaties vertragen** om de bovenstaande animaties tijdens een demo 65% langer te laten duren. Open in Chromium DevTools **More tools → Animations** en kies 10% of 25% om `card-boop`, `deadline-results-in`, `theme-reveal` en `course-card` te inspecteren. Bij **Animaties verminderen** of een systeemvoorkeur voor minder beweging wisselen inhoud en toestand direct. Instellingen toont wanneer je systeem om minder beweging vraagt.
 
 ## Ontwerp en toegankelijkheid
 

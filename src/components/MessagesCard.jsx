@@ -9,7 +9,7 @@ export default function MessagesCard({ items, unread }) {
       id="berichten"
       title="Berichten"
       aside={
-        <AppLink to="/berichten" className="panel__link">
+        <AppLink to="/berichten?filter=unread" className="panel__link">
           {unread} ongelezen
         </AppLink>
       }

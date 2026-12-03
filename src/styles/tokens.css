@@ -144,6 +144,8 @@
     --demo-duration-factor: 1;
     --duration-chart: calc(560ms * var(--demo-duration-factor));
     --duration-view: calc(650ms * var(--demo-duration-factor));
+    --duration-view-exit: calc(220ms * var(--demo-duration-factor));
+    --duration-hover: calc(300ms * var(--demo-duration-factor));
     --duration-theme: calc(760ms * var(--demo-duration-factor));
     --duration-bop: calc(510ms * var(--demo-duration-factor));
     --duration-search: calc(320ms * var(--demo-duration-factor));
@@ -249,6 +251,8 @@
     --duration-base: 0.01ms;
     --duration-chart: 0.01ms;
     --duration-view: 0.01ms;
+    --duration-view-exit: 0.01ms;
+    --duration-hover: 0.01ms;
     --duration-theme: 0.01ms;
     --duration-bop: 0.01ms;
     --duration-search: 0.01ms;
