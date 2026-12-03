@@ -112,6 +112,31 @@
     view-transition-name: deadline-results;
   }
 
+  /* De achtergrond volgt de lijsthoogte, zodat uitgaande rijen binnen de kaart blijven. */
+  :root:active-view-transition-type(deadline-filter) .panel:has(.deadline-filter) {
+    view-transition-name: deadline-panel;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  ::view-transition-group(deadline-panel) {
+    animation-duration: var(--duration-view);
+    animation-timing-function: var(--ease-out);
+    overflow: clip;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-border-default);
+  }
+
+  ::view-transition-old(deadline-panel) {
+    display: none;
+  }
+
+  ::view-transition-new(deadline-panel) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
   ::view-transition-group(deadline-results) {
     animation-duration: var(--duration-view);
     animation-timing-function: var(--ease-out);
