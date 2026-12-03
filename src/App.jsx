@@ -48,6 +48,7 @@ const matches = (query, ...fields) => matchesAll(query, ...fields)
 const defaultPrefs = {
   compact: false,
   reduceMotion: false,
+  slowMotion: false,
   notifyDeadlines: true,
   notifyMessages: true,
   characterShortcuts: true,
@@ -128,7 +129,8 @@ export default function App() {
     if (theme) root.dataset.theme = theme
     else delete root.dataset.theme
     root.dataset.density = prefs.compact ? 'compact' : 'comfortable'
-    root.dataset.motion = prefs.reduceMotion ? 'reduced' : 'full'
+    const motion = prefs.slowMotion ? 'slow' : 'full'
+    root.dataset.motion = prefs.reduceMotion ? 'reduced' : motion
   }, [theme, prefs])
 
   const isDark = theme ? theme === 'dark' : systemDark

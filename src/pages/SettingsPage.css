@@ -1,4 +1,14 @@
 @layer components {
+  .settings__motion-note {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .settings__motion-note {
+      display: block;
+    }
+  }
+
   .profile {
     display: flex;
     align-items: center;
