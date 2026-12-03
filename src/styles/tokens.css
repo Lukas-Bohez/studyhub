@@ -142,9 +142,13 @@
     --duration-fast: 120ms;
     --duration-base: 250ms;
     --duration-chart: 450ms;
-    --duration-view: 300ms;
+    --duration-view: 420ms;
+    --duration-theme: 520ms;
+    --duration-bop: 360ms;
+    --duration-search: 220ms;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-reveal: cubic-bezier(0.35, 0, 0.2, 1);
   }
 
   /* ---------- LAAG 2: DESIGN TOKENS (semantisch, licht en donker) ---------- */
@@ -239,6 +243,9 @@
     --duration-base: 0.01ms;
     --duration-chart: 0.01ms;
     --duration-view: 0.01ms;
+    --duration-theme: 0.01ms;
+    --duration-bop: 0.01ms;
+    --duration-search: 0.01ms;
   }
 
   /* Alleen als de gebruiker zelf een thema kiest, pinnen we het schema vast.

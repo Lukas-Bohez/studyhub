@@ -31,9 +31,13 @@ Importeer [StudyHub.fig](design/StudyHub.fig) in Figma. Open Cover & doelgroep v
 1. **Container queries.** `Panel.css` maakt van Vandaag een querycontainer en `Lists.css` laat het label van de lessoort bij minder dan `18rem` naar een eigen rij springen. Maak alleen die kaart smaller om het verschil te zien. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
 2. **`:has()`.** `GoalsCard.css` stijlt de taakrij wanneer haar checkbox is aangevinkt. `Topbar.css` laat ook de rand van de zoekbalk reageren op de toetsenbordfocus binnenin. Vink een weekdoel af en inspecteer de actieve CSS-regel. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has)
 
-## View Transition
+## Beweging en View Transition
 
-Open op Overzicht een vak en bekijk de overgang in het Animations-paneel van DevTools. `router.js` start de native View Transition. De vakkaart en het detailpaneel delen de naam `course-card`. De kaart laat zo zien waar het detail vandaan komt. De overgang duurt 300 ms. De nieuwe inhoud gebruikt de ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)`. Met minder beweging wisselt het scherm direct.
+- **Zoeken.** Typ `wireframe` in de zoekbalk. Het snelle zoekpaneel en de nieuwe rijen verschijnen in 220 ms. Met Tab ga je naar een resultaat, met Esc terug naar de invoer en met Enter naar de volledige resultaten via een native paginaovergang.
+- **Thema.** Klik op de maan of zon. De browser toont de nieuwe weergave in een cirkel die in 520 ms vanuit de knop groeit met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait, veert 13% op en landt in 360 ms.
+- **Vakdetail.** Open vanaf Overzicht een vak. Kaart en detailpaneel delen `view-transition-name: course-card`. In 420 ms wordt zichtbaar hoe de kaart uitgroeit tot het detail.
+
+De ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)` geeft de beweging een snelle start en zachte landing. Open in Chromium DevTools **More tools → Animations** en kies 10% of 25% om `theme-reveal`, `theme-bop` en `course-card` te tonen. In **Instellingen → Animaties verminderen** en bij de overeenkomstige OS-voorkeur wisselen inhoud en toestand direct.
 
 ## Ontwerp en toegankelijkheid
 

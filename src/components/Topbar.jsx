@@ -1,14 +1,14 @@
 import AppLink from './AppLink.jsx'
 import Icon from './Icon.jsx'
+import QuickSearch from './QuickSearch.jsx'
 import './Topbar.css'
 
 export default function Topbar({
   title,
   subtitle,
-  query,
-  onQuery,
-  onSearch,
+  search,
   isDark,
+  themeBop,
   onToggleTheme,
   unread,
 }) {
@@ -24,32 +24,7 @@ export default function Topbar({
       </div>
 
       <div className="topbar__actions">
-        {/* Formulierelement dat echt iets doet: filtert vakken, agenda en deadlines terwijl je typt,
-            en Enter opent het zoekscherm met alle resultaten. De sneltoets "/" brengt je hier. */}
-        <search className="search">
-          <form
-            className="search__form"
-            onSubmit={(event) => {
-              event.preventDefault()
-              onSearch()
-            }}
-          >
-            <label className="sr-only" htmlFor="search">
-              Zoek in vakken, opdrachten en berichten
-            </label>
-            <Icon name="search" className="search__icon" />
-            <input
-              id="search"
-              className="search__input"
-              type="search"
-              name="q"
-              placeholder="Zoek vakken, opdrachten…"
-              autoComplete="off"
-              value={query}
-              onChange={(event) => onQuery(event.target.value)}
-            />
-          </form>
-        </search>
+        <QuickSearch {...search} />
 
         <button
           type="button"
@@ -57,8 +32,9 @@ export default function Topbar({
           aria-pressed={isDark}
           onClick={onToggleTheme}
         >
-          <Icon name="moon" className="theme-toggle__moon" />
-          <Icon name="sun" className="theme-toggle__sun" />
+          <span key={themeBop} className="theme-toggle__glyph" data-bop={themeBop > 0 || undefined}>
+            <Icon name={isDark ? 'sun' : 'moon'} />
+          </span>
           <span className="sr-only">Donker thema</span>
         </button>
 

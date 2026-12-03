@@ -54,12 +54,25 @@ export function usePageRoute() {
   return { id: 'niet-gevonden', nav: null, params: {}, query }
 }
 
-export function canAnimateView() {
+function canAnimateView() {
   return Boolean(
     document.startViewTransition &&
     document.documentElement.dataset.motion !== 'reduced' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+}
+
+export function updateView(update, type = 'navigation') {
+  const typed = CSS.supports('selector(:active-view-transition-type(theme))')
+  if (!canAnimateView() || (!typed && type !== 'navigation')) {
+    update()
+    return
+  }
+
+  const commit = () => flushSync(update)
+  const transition = document.startViewTransition(typed ? { update: commit, types: [type] } : commit)
+  transition.ready.catch(() => {})
+  return transition
 }
 
 // Gewone navigatie van React Router, maar met een view transition: snapshot van de oude pagina,
@@ -69,16 +82,7 @@ export function useViewNavigate() {
   const navigate = useNavigate()
   return useCallback(
     (to) => {
-      if (!canAnimateView()) {
-        navigate(to)
-        return
-      }
-      const transition = document.startViewTransition(() => {
-        flushSync(() => navigate(to))
-      })
-      // Staat het tabblad op de achtergrond, dan slaat de browser de overgang over (ready faalt).
-      // De navigatie zelf is dan al gebeurd, dus dat is geen fout.
-      transition.ready.catch(() => {})
+      updateView(() => navigate(to))
     },
     [navigate],
   )

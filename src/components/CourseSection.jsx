@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { flushSync } from 'react-dom'
 import { courseTabs } from '../data.js'
-import { canAnimateView } from '../router.js'
+import { updateView } from '../router.js'
 import CourseCard from './CourseCard.jsx'
 import AppLink from './AppLink.jsx'
 import './CourseSection.css'
@@ -9,19 +8,9 @@ import './CourseSection.css'
 export default function CourseSection({ courses, query, matches }) {
   const [tab, setTab] = useState('lopend')
 
-  // View transition: de browser maakt een snapshot van de oude lijst, wij zetten de
-  // nieuwe lijst in de DOM (flushSync zorgt dat React dat meteen doet), de browser maakt
-  // een tweede snapshot en animeert ertussen. Bestaat de API niet, dan wisselen we direct.
   const selectTab = (id) => {
     if (id === tab) return
-    if (!canAnimateView()) {
-      setTab(id)
-      return
-    }
-    const transition = document.startViewTransition(() => {
-      flushSync(() => setTab(id))
-    })
-    transition.ready.catch(() => {})
+    updateView(() => setTab(id), 'course-list')
   }
 
   const visible = courses.filter(
