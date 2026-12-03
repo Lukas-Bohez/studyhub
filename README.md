@@ -25,8 +25,8 @@ Importeer [StudyHub.fig](design/StudyHub.fig) in Figma. Open Cover & doelgroep v
 
 ## Twee micro-interacties
 
-1. **Week of semester kiezen.** Op Overzicht en Resultaten groeit of krimpt de SVG-grafiek in `ScoreChart.jsx` en `ScoreChart.css` met een transform van 450 ms. De waarden en de toegankelijke beschrijving veranderen mee.
-2. **Een weekdoel afvinken.** Op Studieplanning tekent het vinkje zich via `stroke-dashoffset` in `GoalsCard.css`. De ring en het aantal afgeronde doelen veranderen mee. Tab en Spatie geven dezelfde uitkomst.
+1. **Week of semester kiezen.** Op Overzicht en Resultaten groeit of krimpt de SVG-grafiek in `ScoreChart.jsx` en `ScoreChart.css` met een transform van 560 ms. De waarden en de toegankelijke beschrijving veranderen mee.
+2. **Een weekdoel afvinken.** Op Studieplanning tekent het vinkje zich in 340 ms via `stroke-dashoffset` in `GoalsCard.css`. De ring en het aantal afgeronde doelen veranderen mee. Tab en Spatie geven dezelfde uitkomst.
 
 ## Twee nieuwe CSS-features
 
@@ -35,11 +35,11 @@ Importeer [StudyHub.fig](design/StudyHub.fig) in Figma. Open Cover & doelgroep v
 
 ## Beweging en View Transition
 
-- **Zoeken.** Typ `wireframe` in de zoekbalk. Het snelle zoekpaneel en de nieuwe rijen verschijnen in 220 ms. Met Tab ga je naar een resultaat, met Esc terug naar de invoer en met Enter naar de volledige resultaten via een native paginaovergang.
-- **Thema.** Klik op de maan of zon. De browser toont de nieuwe weergave in een cirkel die in 520 ms vanuit de knop groeit met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait, veert 13% op en landt in 360 ms.
-- **Vakdetail.** Open vanaf Overzicht een vak. Kaart en detailpaneel delen `view-transition-name: course-card`. In 420 ms wordt zichtbaar hoe de kaart uitgroeit tot het detail.
+- **Zoeken.** Typ `wireframe` in de zoekbalk. Het snelle zoekpaneel en de nieuwe rijen verschijnen in 320 ms. Met Tab ga je naar een resultaat, met Esc terug naar de invoer en met Enter naar de volledige resultaten via een native paginaovergang.
+- **Thema.** Klik op de maan of zon. De browser toont de nieuwe weergave in een cirkel die in 760 ms vanuit de knop groeit met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait, veert 13% op en landt in 510 ms.
+- **Vakdetail.** Open vanaf Overzicht een vak. Kaart en detailpaneel delen `view-transition-name: course-card`. In 650 ms wordt zichtbaar hoe de kaart uitgroeit tot het detail.
 
-De ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)` geeft de beweging een snelle start en zachte landing. Open in Chromium DevTools **More tools → Animations** en kies 10% of 25% om `theme-reveal`, `theme-bop` en `course-card` te tonen. In **Instellingen → Animaties verminderen** en bij de overeenkomstige OS-voorkeur wisselen inhoud en toestand direct.
+De ease-out-token `cubic-bezier(0.2, 0.8, 0.2, 1)` geeft de beweging een snelle start en zachte landing. Kies **Instellingen → Animaties vertragen** om de bovenstaande animaties tijdens een demo 65% langer te laten duren. Open in Chromium DevTools **More tools → Animations** en kies 10% of 25% om `theme-reveal`, `theme-bop` en `course-card` te inspecteren. Bij **Animaties verminderen** of een systeemvoorkeur voor minder beweging wisselen inhoud en toestand direct. Instellingen toont wanneer je systeem om minder beweging vraagt.
 
 ## Ontwerp en toegankelijkheid
 

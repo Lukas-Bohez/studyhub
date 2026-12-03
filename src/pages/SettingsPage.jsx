@@ -33,7 +33,12 @@ const PREFS = [
   {
     key: 'reduceMotion',
     label: 'Animaties verminderen',
-    hint: 'Beweging beperken (net als prefers-reduced-motion)',
+    hint: 'Schermovergangen en micro-interacties direct uitvoeren',
+  },
+  {
+    key: 'slowMotion',
+    label: 'Animaties vertragen',
+    hint: 'Langzamere overgangen voor een demonstratie',
   },
   {
     key: 'characterShortcuts',
@@ -96,6 +101,9 @@ export default function SettingsPage({ theme, onTheme, prefs, onPref, onLogout }
         </Panel>
 
         <Panel id="voorkeuren" title="Weergave en meldingen">
+          <p className="settings__hint settings__motion-note">
+            Je systeem vraagt om minder beweging. StudyHub volgt die voorkeur.
+          </p>
           <ul className="prefs">
             {PREFS.map((pref) => (
               <li key={pref.key} className="pref">

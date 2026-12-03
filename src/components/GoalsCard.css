@@ -82,7 +82,7 @@
     stroke-linejoin: round;
     stroke-dasharray: 16;
     stroke-dashoffset: 16;
-    transition: stroke-dashoffset var(--duration-base) var(--ease-out);
+    transition: stroke-dashoffset var(--duration-check) var(--ease-out);
   }
 
   .task:hover .task__box {
