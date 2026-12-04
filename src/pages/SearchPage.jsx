@@ -1,6 +1,6 @@
-import AppLink from '../components/AppLink.jsx'
-import Panel from '../components/Panel.jsx'
-import StatusChip from '../components/StatusChip.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import StatusChip from '../components/ui/StatusChip/StatusChip.jsx'
 import { getSearchResults } from '../search.js'
 import './Screens.css'
 

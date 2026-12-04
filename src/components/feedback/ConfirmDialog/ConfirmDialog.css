@@ -1,0 +1,68 @@
+@layer components {
+  /* Een bevestiging in een echt <dialog>: het toetsenbord blijft in het venster en Escape sluit het. */
+  .dialog {
+    inline-size: min(28rem, calc(100vi - var(--space-6)));
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      scale var(--duration-base) var(--ease-out),
+      display var(--duration-base) allow-discrete,
+      overlay var(--duration-base) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &:not([open]) {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &::backdrop {
+      background: rgb(15 23 42 / 0.5);
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+  }
+
+  .dialog__title {
+    font-size: var(--text-lg);
+  }
+
+  .dialog__text {
+    margin-block: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+
+  .button--danger {
+    border-color: transparent;
+    background: var(--color-status-error-text);
+    color: var(--color-brand-on-primary);
+
+    &:hover {
+      border-color: transparent;
+      background: var(--color-status-error-text);
+      opacity: 0.9;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    transition-duration: 0.01ms;
+  }
+}

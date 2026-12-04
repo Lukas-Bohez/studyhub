@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import AppLink from '../components/AppLink.jsx'
-import Icon from '../components/Icon.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import Icon from '../components/ui/Icon/Icon.jsx'
 import './MessagesPage.css'
 import './Screens.css'
 

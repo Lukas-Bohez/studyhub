@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { TextField } from '../components/Fields.jsx'
-import { useFormErrors } from '../components/useFormErrors.js'
+import { TextField } from '../components/forms/Fields/Fields.jsx'
+import { useFormErrors } from '../components/forms/useFormErrors.js'
 import './Screens.css'
 
 // Het aanmeldscherm. Er is geen server, dus elk e-mailadres met een wachtwoord werkt.

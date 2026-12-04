@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { recipients } from '../data.js'
-import BackLink from '../components/BackLink.jsx'
-import FormLayout from '../components/FormLayout.jsx'
-import { CheckField, SelectField, TextAreaField, TextField } from '../components/Fields.jsx'
-import Panel from '../components/Panel.jsx'
-import { useFormErrors } from '../components/useFormErrors.js'
+import BackLink from '../components/navigation/BackLink/BackLink.jsx'
+import FormLayout from '../components/forms/FormLayout/FormLayout.jsx'
+import { CheckField, SelectField, TextAreaField, TextField } from '../components/forms/Fields/Fields.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import { useFormErrors } from '../components/forms/useFormErrors.js'
 import './Screens.css'
 
 const options = recipients.map((recipient) => ({

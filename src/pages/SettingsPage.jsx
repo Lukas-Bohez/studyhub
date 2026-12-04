@@ -1,6 +1,6 @@
-import AppLink from '../components/AppLink.jsx'
-import Icon from '../components/Icon.jsx'
-import Panel from '../components/Panel.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import Icon from '../components/ui/Icon/Icon.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
 import './Screens.css'
 import './SettingsPage.css'
 
@@ -106,19 +106,24 @@ export default function SettingsPage({ theme, onTheme, prefs, onPref, onLogout }
           </p>
           <ul className="prefs">
             {PREFS.map((pref) => (
-              <li key={pref.key} className="pref">
-                <label className="pref__label" htmlFor={`pref-${pref.key}`}>
-                  <span className="pref__name">{pref.label}</span>
-                  <span className="pref__hint">{pref.hint}</span>
+              <li key={pref.key}>
+                <label className="pref">
+                  <span className="pref__text">
+                    <span className="pref__name" id={`pref-${pref.key}-name`}>{pref.label}</span>
+                    <span className="pref__hint" id={`pref-${pref.key}-hint`}>{pref.hint}</span>
+                  </span>
+                  <input
+                    id={`pref-${pref.key}`}
+                    className="sr-only switch"
+                    type="checkbox"
+                    role="switch"
+                    aria-labelledby={`pref-${pref.key}-name`}
+                    aria-describedby={`pref-${pref.key}-hint`}
+                    checked={prefs[pref.key]}
+                    onChange={(event) => onPref(pref.key, event.target.checked)}
+                  />
+                  <span className="switch__track" aria-hidden="true" />
                 </label>
-                <input
-                  id={`pref-${pref.key}`}
-                  className="switch"
-                  type="checkbox"
-                  role="switch"
-                  checked={prefs[pref.key]}
-                  onChange={(event) => onPref(pref.key, event.target.checked)}
-                />
               </li>
             ))}
           </ul>

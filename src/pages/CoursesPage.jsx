@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { courses } from '../data.js'
-import CourseCard from '../components/CourseCard.jsx'
-import Icon from '../components/Icon.jsx'
+import CourseCard from '../components/dashboard/CourseCard/CourseCard.jsx'
+import Icon from '../components/ui/Icon/Icon.jsx'
 import './CoursesPage.css'
 
 const SECTIONS = [

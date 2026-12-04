@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { courses } from '../data.js'
 import { paths } from '../router.js'
-import AppLink from '../components/AppLink.jsx'
-import BackLink from '../components/BackLink.jsx'
-import FormLayout from '../components/FormLayout.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import BackLink from '../components/navigation/BackLink/BackLink.jsx'
+import FormLayout from '../components/forms/FormLayout/FormLayout.jsx'
 import {
   CheckField,
   RadioGroup,
   SelectField,
   TextAreaField,
   TextField,
-} from '../components/Fields.jsx'
-import Panel from '../components/Panel.jsx'
-import { useFormErrors } from '../components/useFormErrors.js'
+} from '../components/forms/Fields/Fields.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import { useFormErrors } from '../components/forms/useFormErrors.js'
 import './Screens.css'
 
 const courseOptions = courses

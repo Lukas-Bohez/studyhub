@@ -1,0 +1,196 @@
+@layer components {
+  #resultaten > .panel__header {
+    gap: var(--space-4) var(--space-5);
+  }
+
+  @container panel (max-width: 24rem) {
+    #resultaten > .panel__header {
+      display: grid;
+      justify-content: stretch;
+      justify-items: start;
+    }
+  }
+
+  .overview__priority #resultaten > .panel__header {
+    display: grid;
+    justify-content: stretch;
+    justify-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .segments {
+    --segment-offset: 0%;
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inset);
+  }
+
+  .segments:has(> .segment:nth-of-type(2)[aria-pressed='true']) {
+    --segment-offset: calc(100% + var(--space-2));
+  }
+
+  .segments::before {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    inset-block: var(--space-2);
+    inset-inline-start: var(--space-2);
+    inline-size: calc((100% - 3 * var(--space-2)) / 2);
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid var(--color-segment-selected-border);
+    background: var(--color-segment-selected-fill);
+    translate: var(--segment-offset) 0;
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .overview .segments {
+    display: grid;
+  }
+
+  .segment {
+    min-block-size: 3rem;
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .segment:hover {
+    color: var(--color-text-primary);
+  }
+
+  .segment:active {
+    scale: 0.97;
+  }
+
+  /* De rand en de zwaardere tekst markeren het geselecteerde segment. */
+  .segment[aria-pressed='true'] {
+    color: var(--color-segment-selected-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .bars {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .score-plot {
+    position: relative;
+  }
+
+  .bars__track {
+    fill: var(--color-chart-score-track);
+  }
+
+  /* De vulling is steeds een volle staaf die met transform wordt ingekort.
+     transform is goedkoop voor de browser (geen layout), en ease-out laat de staaf
+     snel starten en zacht landen.
+     @starting-style geeft de beginstaat bij het eerste tonen: de staven groeien dan
+     ook bij het laden uit het niets, in plaats van er meteen te staan. */
+  .bars__fill {
+    transform: scaleY(var(--v));
+    transform-origin: 50% 100%;
+    transform-box: fill-box;
+    transition: transform var(--duration-chart) var(--ease-out);
+
+    @starting-style {
+      transform: scaleY(0);
+    }
+  }
+
+  .bars__boundary {
+    stroke: var(--score-edge);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bars__fill[data-series='1'] {
+    fill: var(--color-chart-score-series-1);
+    --score-edge: var(--color-chart-score-edge-1);
+  }
+
+  .bars__fill[data-series='2'] {
+    fill: var(--color-chart-score-series-2);
+    --score-edge: var(--color-chart-score-edge-2);
+  }
+
+  .bars__fill[data-series='3'] {
+    fill: var(--color-chart-score-series-3);
+    --score-edge: var(--color-chart-score-edge-3);
+  }
+
+  .bars__fill[data-series='4'] {
+    fill: var(--color-chart-score-series-4);
+    --score-edge: var(--color-chart-score-edge-4);
+  }
+
+  .bars__value {
+    fill: var(--color-text-primary);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .bars__label {
+    fill: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  /* Groot (Resultaten): 14 px zoals in Figma. */
+  .bars[data-variant='groot'] .bars__value,
+  .bars[data-variant='groot'] .bars__label {
+    font-size: var(--text-sm);
+  }
+
+  .chart-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .chart-caption {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+  }
+
+  .insight {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-status-warning-bg);
+    font-size: var(--text-xs);
+  }
+
+  /* Geen vaste minimumhoogte: bij een korte tekst bleef onder de regel(s) lege ruimte over
+     (boven 16 px, onder tot 36 px). De hoogte is nu de tekst + 16 px boven en onder. */
+
+  .insight svg {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: 0.125rem;
+    color: var(--color-status-warning-text);
+  }
+
+  .insight[data-tone='success'] {
+    background: var(--color-status-success-bg);
+  }
+
+  .insight[data-tone='success'] svg {
+    color: var(--color-status-success-text);
+  }
+}

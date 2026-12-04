@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { courses, rangeOptions, scores, stats } from '../data.js'
-import Panel from '../components/Panel.jsx'
-import Ring from '../components/Ring.jsx'
-import ScoreChart from '../components/ScoreChart.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import Ring from '../components/charts/Ring/Ring.jsx'
+import ScoreChart from '../components/charts/ScoreChart/ScoreChart.jsx'
 import './ResultsPage.css'
 
 const gapText = (value, target) => {

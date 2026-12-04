@@ -37,8 +37,23 @@
     border-block-start: var(--border-width) solid var(--color-border-default);
   }
 
-  .table tbody tr:hover {
-    background: var(--color-surface-hover);
+  .table tbody tr {
+    transition: background-color var(--duration-hover) var(--ease-out);
+  }
+
+  .table tbody tr:has(.table__title a:focus-visible) {
+    background: var(--color-brand-subtle);
+  }
+
+  @media (hover: hover) {
+    .table tbody tr:hover {
+      background: var(--color-brand-subtle);
+    }
+
+    .table tbody tr:hover .table__title a {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
   }
 
   .table__title {

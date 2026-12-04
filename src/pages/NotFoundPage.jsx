@@ -1,4 +1,4 @@
-import BackLink from '../components/BackLink.jsx'
+import BackLink from '../components/navigation/BackLink/BackLink.jsx'
 import './Screens.css'
 
 // Een pagina of iets dat niet (meer) bestaat: zeg wat er mis is en geef een weg terug.
