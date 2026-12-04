@@ -1,6 +1,6 @@
 import { agendaTypeAccent, deadlineStatusLabel } from '../data.js'
-import Panel from '../components/Panel.jsx'
-import StatusChip from '../components/StatusChip.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import StatusChip from '../components/ui/StatusChip/StatusChip.jsx'
 import './Screens.css'
 
 const SHORTCUTS = [

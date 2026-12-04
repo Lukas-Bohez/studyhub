@@ -1,6 +1,6 @@
 import { TODAY, examDetails } from '../data.js'
-import { CheckField } from '../components/Fields.jsx'
-import Panel from '../components/Panel.jsx'
+import { CheckField } from '../components/forms/Fields/Fields.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
 import './Screens.css'
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000

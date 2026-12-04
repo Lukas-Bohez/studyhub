@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { courses, deadlineStatusLabel, scores } from '../data.js'
 import { paths, updateView } from '../router.js'
-import AppLink from '../components/AppLink.jsx'
-import StatTile from '../components/StatTile.jsx'
-import StatusChip from '../components/StatusChip.jsx'
-import Icon from '../components/Icon.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import StatTile from '../components/dashboard/StatTile/StatTile.jsx'
+import StatusChip from '../components/ui/StatusChip/StatusChip.jsx'
+import Icon from '../components/ui/Icon/Icon.jsx'
 import './AssignmentsPage.css'
 
 const STATUS_OPTIONS = [
@@ -58,6 +58,7 @@ export default function AssignmentsPage({ query, matches, tasks }) {
           label="Open deadlines"
           value={String(open.length)}
           hint={`waarvan ${late.length} te laat`}
+          hover
         />
         <StatTile
           accent="teal"
@@ -65,6 +66,7 @@ export default function AssignmentsPage({ query, matches, tasks }) {
           label="Volgende deadline"
           value={nextTask ? nextTask.due.split(', ')[0].split(' ').slice(1).join(' ') : '–'}
           hint={nextTask ? nextTask.title : 'niets meer open'}
+          hover
         />
         <StatTile
           accent="green"
@@ -72,6 +74,7 @@ export default function AssignmentsPage({ query, matches, tasks }) {
           label="Ingediend"
           value={String(done.length)}
           hint="op tijd afgeleverd"
+          hover
         />
         <StatTile
           accent="brand"
@@ -79,6 +82,7 @@ export default function AssignmentsPage({ query, matches, tasks }) {
           label="Gemiddelde punten"
           value={`${average}%`}
           hint="doel 70%"
+          hover
         />
       </section>
 

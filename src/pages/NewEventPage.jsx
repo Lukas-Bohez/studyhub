@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { agendaEventTypes, TODAY_DAY, weekDays } from '../data.js'
 import { toMinutes } from '../format.js'
-import BackLink from '../components/BackLink.jsx'
-import FormLayout from '../components/FormLayout.jsx'
-import { SelectField, TextField } from '../components/Fields.jsx'
-import Panel from '../components/Panel.jsx'
-import { useFormErrors } from '../components/useFormErrors.js'
+import BackLink from '../components/navigation/BackLink/BackLink.jsx'
+import FormLayout from '../components/forms/FormLayout/FormLayout.jsx'
+import { SelectField, TextField } from '../components/forms/Fields/Fields.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import { useFormErrors } from '../components/forms/useFormErrors.js'
 import './Screens.css'
 
 const dayOptions = weekDays.map((day) => ({ value: String(day.id), label: day.long }))

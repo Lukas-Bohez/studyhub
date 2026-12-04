@@ -1,0 +1,50 @@
+@layer components {
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    /* Een paneel is zo hoog als zijn inhoud: in een rij met panelen van ongelijke lengte
+       rekt het raster ze anders op en blijft er onderaan lege ruimte over. Zo is de
+       ruimte boven (padding) altijd gelijk aan die onderaan. */
+    align-self: start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+    scroll-margin-block-start: var(--space-5);
+
+    /* Container query: de inhoud van het paneel meet de breedte van het paneel. */
+    container: panel / inline-size;
+  }
+
+  .panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .panel__title {
+    font-size: var(--text-lg);
+  }
+
+  .panel__meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .panel__meta--strong {
+    font-weight: var(--weight-semibold);
+    color: var(--color-brand-subtle-text);
+  }
+
+  .panel__empty {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-inset);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+}

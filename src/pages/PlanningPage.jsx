@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { studyDays, studyGoalHours } from '../data.js'
-import { TextField } from '../components/Fields.jsx'
-import GoalsCard from '../components/GoalsCard.jsx'
-import Panel from '../components/Panel.jsx'
-import PomodoroCard from '../components/PomodoroCard.jsx'
+import { TextField } from '../components/forms/Fields/Fields.jsx'
+import GoalsCard from '../components/dashboard/GoalsCard/GoalsCard.jsx'
+import Panel from '../components/layout/Panel/Panel.jsx'
+import PomodoroCard from '../components/dashboard/PomodoroCard/PomodoroCard.jsx'
 import './PlanningPage.css'
 import './Screens.css'
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { TODAY_DAY, WEEK_END_HOUR, WEEK_START_HOUR, agendaTypeAccent, weekDays } from '../data.js'
-import AppLink from '../components/AppLink.jsx'
-import Icon from '../components/Icon.jsx'
+import AppLink from '../components/navigation/AppLink/AppLink.jsx'
+import Icon from '../components/ui/Icon/Icon.jsx'
 import './AgendaPage.css'
 
 const toMinutes = (time) => {

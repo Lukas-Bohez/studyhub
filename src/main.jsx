@@ -9,6 +9,7 @@ import './styles/reset.css'
 import './styles/global.css'
 import './styles/accents.css'
 import './styles/controls.css'
+import './styles/chips.css'
 import './App.css'
 import App from './App.jsx'
 
