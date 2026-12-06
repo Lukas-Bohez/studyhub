@@ -90,16 +90,6 @@
     }
   }
 
-  :root:active-view-transition-type(course-list) .courses__list {
-    view-transition-name: course-list;
-  }
-
-  /* Elk vak is zelf een container: de kaart past zich aan zijn eigen breedte aan,
-     ook als hij ooit in een smallere kolom komt te staan. */
-  .courses__item {
-    container: course / inline-size;
-  }
-
   .courses__empty {
     grid-column: 1 / -1;
     padding: var(--space-5);
@@ -107,36 +97,5 @@
     background: var(--color-surface-inset);
     color: var(--color-text-secondary);
     font-size: var(--text-sm);
-  }
-
-  /* ---- View transition: de lijst schuift een stukje en vervaagt ---- */
-  @keyframes course-out {
-    to {
-      opacity: 0;
-      translate: -1rem 0;
-    }
-  }
-
-  @keyframes course-in {
-    from {
-      opacity: 0;
-      translate: 1rem 0;
-    }
-  }
-
-  ::view-transition-old(course-list) {
-    animation: course-out var(--duration-view) var(--ease-in) both;
-  }
-
-  ::view-transition-new(course-list) {
-    animation: course-in var(--duration-view) var(--ease-out) both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-      animation: none;
-    }
   }
 }

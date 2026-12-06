@@ -43,17 +43,4 @@
     padding: 0;
     list-style: none;
   }
-
-  /* Wie bewegingsgevoelig is, krijgt (bijna) geen animatie. De overgangen blijven
-     bestaan als toestandswissel, maar duren praktisch niets. */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
 }

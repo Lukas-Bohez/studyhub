@@ -1,0 +1,38 @@
+@layer components {
+  .overview,
+  .overview__priority {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .overview .grid-stats,
+  .overview__secondary {
+    gap: var(--space-5);
+  }
+
+  .overview__priority .panel__header {
+    align-items: start;
+  }
+
+  .overview__priority .panel__header,
+  .overview__priority .rows {
+    gap: var(--space-2);
+  }
+
+  .overview .score-plot {
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+  }
+
+  .overview .courses__link {
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 52rem) {
+    .overview {
+      gap: var(--space-4);
+    }
+  }
+}

@@ -10,8 +10,8 @@ import './styles/global.css'
 import './styles/accents.css'
 import './styles/controls.css'
 import './styles/chips.css'
-import './App.css'
 import App from './App.jsx'
+import './presentatie/requirements.css'
 
 // GitHub Pages serves static files. Hash routes keep screen links and refreshes working there.
 const Router = import.meta.env.MODE === 'pages' ? HashRouter : BrowserRouter

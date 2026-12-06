@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './Toast.css'
 
 const SHOW_MS = 4000
 

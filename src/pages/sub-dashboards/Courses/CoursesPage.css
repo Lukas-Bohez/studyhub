@@ -1,0 +1,33 @@
+@layer components {
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .course-group {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .course-group__title {
+    font-size: var(--text-xl);
+  }
+
+  .course-group__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5);
+    /* Kaarten op hun eigen hoogte, zoals in Figma. */
+    align-items: start;
+
+    /* Vanaf een breed scherm vier gelijke kolommen die de volle breedte vullen, zoals in Figma
+       (4 kaarten van 262 px op 1440 px). auto-fill maakte er op een breder scherm 5 of 6 kolommen
+       van en liet de kaarten klein en links staan met lege ruimte rechts. */
+    @media (min-width: 85rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
