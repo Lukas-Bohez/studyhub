@@ -101,21 +101,4 @@
     border-radius: var(--radius-full);
     background: var(--accent-text);
   }
-
-  /* Container query: staat de kaart in een smalle kolom (< 16rem), dan wordt de
-     kop lager en de titel kleiner. De regel kijkt naar de breedte van .courses__item,
-     niet naar het scherm. */
-  @container course (inline-size < 16rem) {
-    .course-card__cover {
-      block-size: 4rem;
-    }
-
-    .course-card__title {
-      font-size: var(--text-base);
-    }
-
-    .course-card__body {
-      padding: var(--space-3);
-    }
-  }
 }

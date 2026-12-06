@@ -15,7 +15,6 @@
     scroll-margin-block-start: var(--space-5);
 
     /* Container query: de inhoud van het paneel meet de breedte van het paneel. */
-    container: panel / inline-size;
   }
 
   .panel__header {

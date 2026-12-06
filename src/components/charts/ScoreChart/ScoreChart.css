@@ -3,14 +3,6 @@
     gap: var(--space-4) var(--space-5);
   }
 
-  @container panel (max-width: 24rem) {
-    #resultaten > .panel__header {
-      display: grid;
-      justify-content: stretch;
-      justify-items: start;
-    }
-  }
-
   .overview__priority #resultaten > .panel__header {
     display: grid;
     justify-content: stretch;
@@ -28,24 +20,6 @@
     padding: var(--space-2);
     border-radius: var(--radius-md);
     background: var(--color-surface-inset);
-  }
-
-  .segments:has(> .segment:nth-of-type(2)[aria-pressed='true']) {
-    --segment-offset: calc(100% + var(--space-2));
-  }
-
-  .segments::before {
-    content: '';
-    z-index: -1;
-    position: absolute;
-    inset-block: var(--space-2);
-    inset-inline-start: var(--space-2);
-    inline-size: calc((100% - 3 * var(--space-2)) / 2);
-    border-radius: var(--radius-sm);
-    border: var(--border-width) solid var(--color-segment-selected-border);
-    background: var(--color-segment-selected-fill);
-    translate: var(--segment-offset) 0;
-    transition: translate var(--duration-base) var(--ease-out);
   }
 
   .overview .segments {
@@ -92,22 +66,6 @@
 
   .bars__track {
     fill: var(--color-chart-score-track);
-  }
-
-  /* De vulling is steeds een volle staaf die met transform wordt ingekort.
-     transform is goedkoop voor de browser (geen layout), en ease-out laat de staaf
-     snel starten en zacht landen.
-     @starting-style geeft de beginstaat bij het eerste tonen: de staven groeien dan
-     ook bij het laden uit het niets, in plaats van er meteen te staan. */
-  .bars__fill {
-    transform: scaleY(var(--v));
-    transform-origin: 50% 100%;
-    transform-box: fill-box;
-    transition: transform var(--duration-chart) var(--ease-out);
-
-    @starting-style {
-      transform: scaleY(0);
-    }
   }
 
   .bars__boundary {

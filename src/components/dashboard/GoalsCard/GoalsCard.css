@@ -98,25 +98,4 @@
     font-weight: var(--weight-medium);
     transition: color var(--duration-base) var(--ease-out);
   }
-
-  /* :has() — het hele rijtje reageert op de toestand van de checkbox erin.
-     Zonder :has() kan een ouder niet zien of zijn kind is aangevinkt. */
-  .task:has(.task__input:checked) .task__box {
-    border-color: var(--color-brand-primary);
-    background: var(--color-brand-primary);
-  }
-
-  .task:has(.task__input:checked) .task__check {
-    stroke-dashoffset: 0;
-  }
-
-  .task:has(.task__input:checked) .task__text {
-    color: var(--color-text-secondary);
-    font-weight: var(--weight-regular);
-  }
-
-  .task:has(.task__input:focus-visible) {
-    outline: var(--border-width-focus) solid var(--color-border-focus);
-    outline-offset: 2px;
-  }
 }

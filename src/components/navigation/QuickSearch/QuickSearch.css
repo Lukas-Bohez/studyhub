@@ -24,13 +24,6 @@
     inline-size: 100%;
   }
 
-  /* :has() — de wrapper krijgt de focusring zodra zijn input de focus heeft.
-     Zonder :has() zou de ring enkel rond het kale invoerveld staan, in het kader. */
-  .search:has(.search__input:focus-visible) {
-    border-color: var(--color-border-focus);
-    outline: var(--border-width-focus) solid var(--color-border-focus);
-  }
-
   .quick-results {
     position: absolute;
     inset-block-start: calc(100% + var(--space-2));
@@ -44,15 +37,6 @@
     border-radius: var(--radius-md);
     background: var(--color-surface-card);
     box-shadow: 0 0.75rem 2rem rgb(15 23 42 / 20%);
-    animation: quick-results-in var(--duration-search) var(--ease-out) both;
-    transform-origin: top left;
-  }
-
-  @keyframes quick-results-in {
-    from {
-      opacity: 0;
-      transform: translateY(-0.25rem) scale(0.98);
-    }
   }
 
   .quick-results__link {
@@ -62,14 +46,6 @@
     border-radius: var(--radius-sm);
     color: var(--color-text-primary);
     text-decoration: none;
-    animation: quick-result-in var(--duration-search) var(--ease-out) both;
-  }
-
-  @keyframes quick-result-in {
-    from {
-      opacity: 0;
-      translate: 0 0.25rem;
-    }
   }
 
   .quick-results__link:hover,

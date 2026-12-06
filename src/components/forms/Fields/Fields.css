@@ -75,13 +75,6 @@
       border-color: var(--color-text-tertiary);
     }
 
-    /* Pas na de eerste interactie: :user-invalid toont een fout niet al bij het openen van het formulier. */
-    &:user-invalid,
-    &[aria-invalid='true'] {
-      border-color: var(--color-status-error-text);
-      border-width: var(--border-width-focus);
-    }
-
     &:disabled {
       background: var(--color-surface-inset);
       color: var(--color-text-tertiary);
@@ -107,11 +100,6 @@
     font-size: var(--text-base);
     font-weight: var(--weight-regular);
 
-    &:user-invalid,
-    &[aria-invalid='true'] {
-      border-color: var(--color-status-error-text);
-      border-width: var(--border-width-focus);
-    }
   }
 
   .field .select__icon {
@@ -140,11 +128,6 @@
     &:hover::file-selector-button {
       background: var(--color-surface-hover);
     }
-  }
-
-  /* Een veld met een fout krijgt ook een gekleurde rand rond het hele blok: een tweede signaal naast de tekst. */
-  .field:has(:user-invalid) .field__label {
-    color: var(--color-status-error-text);
   }
 
   /* Keuzevakjes: een radio is rond, een checkbox is een afgerond vierkant. Zo zie je het verschil zonder te lezen. */
