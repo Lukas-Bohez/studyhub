@@ -152,3 +152,11 @@
     color: var(--color-status-success-text);
   }
 }
+
+@layer components {
+  .bars__fill {
+    @starting-style {
+      transform: scaleY(0);
+    }
+  }
+}

@@ -1,31 +1,16 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router'
-import { paths, useViewNavigate } from '../../../router.js'
+import { paths } from '../../../router.js'
 import AppLink from '../../navigation/AppLink/AppLink.jsx'
 import Icon from '../../ui/Icon/Icon.jsx'
 import './Sidebar.css'
 
 function NavLink({ item, active, unread }) {
-  const navigate = useViewNavigate()
   return (
     <li className="sidebar__item" data-mobile-hidden={item.mobileHidden}>
-      <Link
+      <AppLink
         className="nav-link"
         to={paths.van(item.id)}
         aria-current={item.id === active ? 'page' : undefined}
-        onClick={(event) => {
-          // Gewone klik: React Router met view transition. Middelklik, Ctrl+klik e.d. blijven native.
-          if (
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey ||
-            event.button !== 0
-          )
-            return
-          event.preventDefault()
-          if (item.id !== active) navigate(paths.van(item.id))
-        }}
       >
         <Icon name={item.icon} />
         <span className="nav-link__text">
@@ -39,7 +24,7 @@ function NavLink({ item, active, unread }) {
             <span className="sr-only"> ongelezen</span>
           </span>
         ) : null}
-      </Link>
+      </AppLink>
     </li>
   )
 }

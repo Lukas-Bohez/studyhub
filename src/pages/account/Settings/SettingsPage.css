@@ -166,3 +166,24 @@
     }
   }
 }
+
+@layer components {
+  .theme-option:has(.theme-option__input:checked) {
+    border: var(--border-width-focus) solid var(--color-brand-primary);
+    background: var(--color-brand-subtle);
+    color: var(--color-brand-subtle-text);
+  }
+
+  .theme-option:has(.theme-option__input:checked) .theme-option__hint {
+    color: var(--color-brand-subtle-text);
+  }
+
+  .theme-option:has(.theme-option__input:checked) .theme-option__chosen {
+    display: inline;
+  }
+
+  .theme-option:has(.theme-option__input:focus-visible) {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}

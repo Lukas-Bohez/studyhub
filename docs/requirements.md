@@ -1,8 +1,8 @@
 # StudyHub — Requirements en demonstratie
 
-[Live demo](https://lukas-bohez.github.io/studyhub/) · [Figma-bestand](https://github.com/Lukas-Bohez/studyhub/releases/latest/download/StudyHub.fig) · [Portfolio-case](portfolio.md)
+[Live demo](https://lukas-bohez.github.io/studyhub/) · [Openbare Figma-snapshot](../design/StudyHub.fig) · [Portfolio-case](portfolio.md)
 
-Open [`src/presentatie/requirements.css`](../src/presentatie/requirements.css) tijdens de demonstratie. De opmerkingen noemen het scherm, de testactie en waarom die techniek past. De regels in dit bestand draaien ook in de website.
+Open [`src/presentatie/requirements.css`](../src/presentatie/requirements.css) tijdens de demonstratie. De opmerkingen noemen het scherm, de testactie en waarom die techniek past. De regels draaien in de website. Elk blok bevat één gekozen voorbeeld. Andere effecten staan in [`motion.css`](../src/styles/motion.css) of bij de betrokken component.
 
 ## Waar alles staat
 
@@ -17,7 +17,7 @@ Open [`src/presentatie/requirements.css`](../src/presentatie/requirements.css) t
 | 7. CSS-variabelen en thema | [`tokens.css`](../src/styles/tokens.css) en [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) | Kleurprimitives en semantische variabelen spiegelen Figma. `light-dark()` volgt het actieve kleurenschema. **Systeem** volgt de systeemvoorkeur. De maanknop biedt een handmatige keuze. |
 | 8. React, responsiviteit en grid | [`requirements.css`](../src/presentatie/requirements.css) en [`data.js`](../src/data.js) | CSS Grid verdeelt zijbalk, inhoud en kaarten. Op mobiel verschijnen een tabbalk en compacte kaarten. Fictieve gegevens staan in een apart bestand. De app deelt componenten voor panelen, formulieren en links. |
 | 9. Twee micro-interacties | De maan of zon bovenaan en **Week/Semester** bij [Resultaten](https://lukas-bohez.github.io/studyhub/#/resultaten) | Light/Dark bevestigt de nieuwe stand met een opverend icoon en een cirkelovergang van het thema. Week/Semester verandert de SVG-staven in 560 ms en werkt de beschrijving bij. |
-| 10. Twee CSS-features | [`requirements.css`](../src/presentatie/requirements.css) | Een container query zet in **Vandaag** het lessoortlabel bij een kaartbreedte onder `18rem` op een eigen rij. `:has()` past de taakrij aan bij een aangevinkte checkbox en geeft de zoekwrapper focus zodra de invoer toetsenbordfocus krijgt. |
+| 10. Twee CSS-features | [`requirements.css`](../src/presentatie/requirements.css) | Een container query zet in **Vandaag** het lessoortlabel bij een kaartbreedte onder `18rem` op een eigen rij. `:has()` past de taakrij aan bij een aangevinkte checkbox. |
 
 De overige projectonderdelen staan op de volgende plaatsen.
 
@@ -33,12 +33,14 @@ Begin op [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met de muis 
 
 | Handeling | Verwacht resultaat | Broncode |
 | --- | --- | --- |
-| Typ `wireframe` bij [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met Tab naar een resultaat, gebruik Esc om terug te keren of druk Enter voor de resultatenpagina. | De opdracht en het bericht komen in een zoekpaneel in beeld. De rijen verschijnen in 320 ms. Enter start de native paginaovergang. | [`QuickSearch.jsx`](../src/components/navigation/QuickSearch/QuickSearch.jsx) en [`requirements.css`](../src/presentatie/requirements.css) |
-| Klik op de maan of zon. | Het nieuwe thema ontvouwt in 760 ms vanuit de knop met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait en veert kort op in 510 ms. | [`requirements.css`](../src/presentatie/requirements.css) en [`tokens.css`](../src/styles/tokens.css) |
+| Typ `wireframe` bij [Overzicht](https://lukas-bohez.github.io/studyhub/#/). Ga met Tab naar een resultaat, gebruik Esc om terug te keren of druk Enter voor de resultatenpagina. | De opdracht en het bericht komen in een zoekpaneel in beeld. De rijen verschijnen in 320 ms. Enter start de native paginaovergang. | [`QuickSearch.css`](../src/components/navigation/QuickSearch/QuickSearch.css) en [`motion.css`](../src/styles/motion.css) |
+| Klik op de maan of zon. | Het nieuwe thema ontvouwt in 760 ms vanuit de knop met `cubic-bezier(0.35, 0, 0.2, 1)`. Het icoon draait en veert kort op in 510 ms. | [`requirements.css`](../src/presentatie/requirements.css) voor de boop en [`motion.css`](../src/styles/motion.css) voor de cirkel |
 | Maak de zoekbalk leeg en open onder Mijn vakken een vakkaart. | Kaart en detailpaneel delen `view-transition-name: course-card`. De kaart groeit uit tot het detail in 650 ms met `cubic-bezier(0.2, 0.8, 0.2, 1)`. | [`CourseCard.jsx`](../src/components/dashboard/CourseCard/CourseCard.jsx), [`requirements.css`](../src/presentatie/requirements.css) en [`router.js`](../src/router.js) |
-| Ga met de muis op **Ongelezen berichten** staan of geef de tegel focus met Tab. | De tegel licht op. Het icoon veert in 510 ms omhoog en terug. Open de tegel om meteen het filter **Ongelezen** te zien. De vier samenvattingskaarten op Opdrachten hebben hetzelfde hover-effect. | [`requirements.css`](../src/presentatie/requirements.css), animatie `card-boop` |
-| Kies **Advanced Full Stack Development** bij **Deadlines → Vak** op Overzicht. | De oude resultaten schuiven omhoog en vervagen. De gefilterde lijst komt van onderen in beeld. De filter blijft op zijn plaats en het aantal verandert mee. Dat is een **View Transition** tussen twee lijsttoestanden. | [`DeadlinesCard.jsx`](../src/components/dashboard/DeadlinesCard/DeadlinesCard.jsx), [`requirements.css`](../src/presentatie/requirements.css), groep `deadline-results` |
+| Ga met de muis op **Ongelezen berichten** staan of geef de tegel focus met Tab. | De tegel licht op. Het icoon veert in 510 ms omhoog en terug. Open de tegel om meteen het filter **Ongelezen** te zien. De vier samenvattingskaarten op Opdrachten hebben hetzelfde hover-effect. | [`StatTile.css`](../src/components/dashboard/StatTile/StatTile.css), animatie `card-boop` |
+| Kies **Advanced Full Stack Development** bij **Deadlines → Vak** op Overzicht. | De oude resultaten schuiven omhoog en vervagen. De gefilterde lijst komt van onderen in beeld. De filter blijft op zijn plaats en het aantal verandert mee. Dat is een **View Transition** tussen twee lijsttoestanden. | [`DeadlinesCard.jsx`](../src/components/dashboard/DeadlinesCard/DeadlinesCard.jsx), [`motion.css`](../src/styles/motion.css), groep `deadline-results` |
 | Zet in [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) **Animaties verminderen** aan en herhaal de handelingen. | De inhoud en status veranderen direct. De systeemvoorkeur voor minder beweging wordt ook gevolgd. | [`router.js`](../src/router.js) en [`tokens.css`](../src/styles/tokens.css) |
+
+Agenda (Week/Dag en dagkeuze), Vakken (jaar en sortering) en Berichten (map, filter en bericht) gebruiken dezelfde aanpak voor de inhoud die verandert. Browser-terug en -vooruit laten het nieuwe scherm met CSS verschijnen.
 
 Zet in [Instellingen](https://lukas-bohez.github.io/studyhub/#/instellingen) **Animaties vertragen** aan om de uitgewerkte effecten tijdens je demonstratie 65% langer te laten duren. Instellingen toont wanneer je systeem om minder beweging vraagt.
 

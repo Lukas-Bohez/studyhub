@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useViewState } from '../../../router.js'
 import { TODAY_DAY, WEEK_END_HOUR, WEEK_START_HOUR, agendaTypeAccent, weekDays } from '../../../data.js'
 import AppLink from '../../../components/navigation/AppLink/AppLink.jsx'
 import Icon from '../../../components/ui/Icon/Icon.jsx'
@@ -20,8 +20,8 @@ const VIEWS = [
 ]
 
 export default function AgendaPage({ events }) {
-  const [view, setView] = useState('week')
-  const [day, setDay] = useState(TODAY_DAY)
+  const [view, setView] = useViewState('week')
+  const [day, setDay] = useViewState(TODAY_DAY)
 
   const eventsOf = (dayId) =>
     events
@@ -56,7 +56,7 @@ export default function AgendaPage({ events }) {
 
       {/* Weekweergave: CSS grid met een tijdkolom en vijf dagkolommen. Een afspraak staat op
           zijn plaats via twee custom properties: --start (minuten na 08:00) en --dur (duur). */}
-      <div className="week">
+      <div className="week" data-view-panel>
         <div className="week__head" aria-hidden="true">
           <span />
           {weekDays.map((item) => (
@@ -123,7 +123,7 @@ export default function AgendaPage({ events }) {
           ))}
         </div>
 
-        <div className="day-view__card">
+        <div className="day-view__card" data-view-panel>
           <h3 className="day-view__title">
             {selected.long.charAt(0).toUpperCase() + selected.long.slice(1)}
             <span className="panel__meta"> · {dayEvents.length} afspraken</span>

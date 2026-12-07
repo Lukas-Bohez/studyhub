@@ -1,17 +1,11 @@
-import { useState } from 'react'
 import { courseTabs } from '../../../data.js'
-import { updateView } from '../../../router.js'
+import { useViewState } from '../../../router.js'
 import CourseCard from '../CourseCard/CourseCard.jsx'
 import AppLink from '../../navigation/AppLink/AppLink.jsx'
 import './CourseSection.css'
 
 export default function CourseSection({ courses, query, matches }) {
-  const [tab, setTab] = useState('lopend')
-
-  const selectTab = (id) => {
-    if (id === tab) return
-    updateView(() => setTab(id), 'course-list')
-  }
+  const [tab, selectTab] = useViewState('lopend', 'course-list')
 
   const visible = courses.filter(
     (course) => course.tab === tab && matches(query, course.name, course.teacher),

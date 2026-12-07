@@ -16,8 +16,8 @@ import {
   weekEvents as initialEvents,
 } from './data.js'
 import { formatDue, initialsOf, isPast, matchesAll } from './format.js'
-import { Navigate, Route, Routes } from 'react-router'
-import { paths, SCREENS, updateView, usePageRoute, useViewNavigate } from './router.js'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { inNativeViewUpdate, paths, SCREENS, updateView, usePageRoute, useViewNavigate } from './router.js'
 import Sidebar from './components/layout/Sidebar/Sidebar.jsx'
 import Topbar from './components/layout/Topbar/Topbar.jsx'
 import Toast from './components/feedback/Toast/Toast.jsx'
@@ -98,6 +98,7 @@ function readScoreTarget() {
 
 export default function App() {
   const route = usePageRoute()
+  const { pathname, search } = useLocation()
   const navigate = useViewNavigate()
   const [query, setQuery] = useState(route.query.q ?? '')
   const [scoreTarget, setScoreTarget] = useState(readScoreTarget)
@@ -122,6 +123,7 @@ export default function App() {
   const [loggedIn, setLoggedIn] = useState(true)
   const [toast, setToast] = useState('')
   const { reduceMotion, slowMotion } = prefs
+  const routeKey = `${pathname}${search}|${loggedIn}`
 
   useEffect(() => {
     try {
@@ -165,6 +167,7 @@ export default function App() {
     const x = left + width / 2
     const y = top + height / 2
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    root.toggleAttribute('data-theme-bop', bop)
     root.style.setProperty('--theme-origin', `${x}px ${y}px`)
     root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`)
     updateView(() => {
@@ -419,15 +422,13 @@ export default function App() {
     notify('Alle meldingen gelezen')
   }
 
-  const logout = () => {
-    setLoggedIn(false)
-    navigate('/uitgelogd')
-  }
-  const login = () => {
-    setLoggedIn(true)
-    notify(`Welkom terug, ${student.firstName}`)
-    navigate('/')
-  }
+  const logout = () => navigate('/uitgelogd', { update: () => setLoggedIn(false) })
+  const login = () => navigate('/', {
+    update: () => {
+      setLoggedIn(true)
+      notify(`Welkom terug, ${student.firstName}`)
+    },
+  })
 
   // ---------- titel en ondertitel per scherm ----------
   const course = courses.find((item) => item.id === route.params.id)
@@ -496,15 +497,22 @@ export default function App() {
 
   // Paginatitel en focus: een schermlezer hoort bij elke pagina een nieuwe titel,
   // en het toetsenbord begint bovenaan de nieuwe pagina.
-  const previousRoute = useRef(route.id + (route.params.id ?? ''))
-  useEffect(() => {
+  const previousRoute = useRef(routeKey)
+  useLayoutEffect(() => {
     document.title = `${route.id === 'overzicht' ? 'Overzicht' : meta.title} · StudyHub`
-    const key = route.id + (route.params.id ?? '')
-    if (previousRoute.current === key) return
-    previousRoute.current = key
+    if (previousRoute.current === routeKey) return
+    previousRoute.current = routeKey
     document.getElementById('page-title')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [route.id, route.params.id, meta.title])
+
+    const main = document.getElementById('main')
+    main?.removeAttribute('data-route-enter')
+    if (main && !inNativeViewUpdate()) {
+      // Herstart dezelfde CSS-ingang bij browser-terug en in browsers zonder de API.
+      main.getBoundingClientRect()
+      main.setAttribute('data-route-enter', '')
+    }
+  }, [route.id, routeKey, meta.title])
 
   // Sneltoetsen: "/" gaat naar de zoekbalk en "?" naar de help. Ze doen niets zolang je in een veld typt.
   useEffect(() => {

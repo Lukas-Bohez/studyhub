@@ -4,7 +4,7 @@ import '../../../styles/Links.css'
 
 // De <Link> van React Router (een echte <a href>), met een view transition bij een gewone klik.
 // Middelklik, Ctrl+klik, "open in nieuw tabblad" en kopiëren blijven gewoon werken.
-export default function AppLink({ to, className, children, onClick, ...rest }) {
+export default function AppLink({ to, className, children, onClick, onBeforeCapture, ...rest }) {
   const navigate = useViewNavigate()
   return (
     <Link
@@ -17,7 +17,8 @@ export default function AppLink({ to, className, children, onClick, ...rest }) {
           return
         if (rest.target && rest.target !== '_self') return
         event.preventDefault()
-        navigate(to)
+        const link = event.currentTarget
+        navigate(to, { prepareCapture: onBeforeCapture && (() => onBeforeCapture(link)) })
       }}
       {...rest}
     >

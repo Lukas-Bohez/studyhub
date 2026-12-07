@@ -1,6 +1,6 @@
-import { useCallback } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { matchPath, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { matchPath, resolvePath, useLocation, useNavigate, useSearchParams } from 'react-router'
 
 // De routing zelf doet React Router (<BrowserRouter> in main.jsx, <Routes> in App.jsx).
 // Deze tabel is de enige plek waar de schermen staan: App.jsx maakt er de <Route>'s van
@@ -56,20 +56,34 @@ export function usePageRoute() {
 
 function canAnimateView() {
   return Boolean(
+    document.visibilityState === 'visible' &&
     document.startViewTransition &&
     document.documentElement.dataset.motion !== 'reduced' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
 }
 
-export function updateView(update, type = 'navigation') {
+// Tijdens de React-update voor de native opname. Browser-terug gebruikt de CSS-ingang.
+let updatingNativeView = false
+export const inNativeViewUpdate = () => updatingNativeView
+
+export function updateView(update, type = 'navigation', prepareCapture) {
   const typed = CSS.supports('selector(:active-view-transition-type(theme))')
   if (!canAnimateView() || (!typed && type !== 'navigation')) {
     update(false)
     return
   }
 
-  const commit = () => flushSync(() => update(true))
+  const cleanCapture = prepareCapture?.()
+  const commit = () => {
+    updatingNativeView = true
+    try {
+      flushSync(() => update(true))
+    } finally {
+      updatingNativeView = false
+      cleanCapture?.()
+    }
+  }
   const transition = document.startViewTransition(typed ? { update: commit, types: [type] } : commit)
   transition.ready.catch(() => {})
   return transition
@@ -80,10 +94,33 @@ export function updateView(update, type = 'navigation') {
 // (of kiest de gebruiker voor minder beweging via CSS), dan wisselen we direct.
 export function useViewNavigate() {
   const navigate = useNavigate()
+  const { pathname, search, hash } = useLocation()
   return useCallback(
-    (to) => {
-      updateView(() => navigate(to))
+    (to, { prepareCapture, update } = {}) => {
+      const target = resolvePath(to, pathname)
+      const sameUrl = target.pathname === pathname && target.search === search && target.hash === hash
+      if (sameUrl && !update) return
+      updateView(() => {
+        update?.()
+        if (!sameUrl) navigate(to)
+      }, 'navigation', prepareCapture)
     },
-    [navigate],
+    [navigate, pathname, search, hash],
   )
+}
+
+// Een paneelwissel houdt de laatste keuze bij, ook als de browser de opname uitstelt.
+export function useViewState(initial, type = 'content') {
+  const [value, setValue] = useState(initial)
+  const requested = useRef(initial)
+  const select = (next, update) => {
+    if (Object.is(next, requested.current) && !update) return
+    requested.current = next
+    updateView(() => {
+      if (!Object.is(next, requested.current)) return
+      setValue(next)
+      update?.()
+    }, type)
+  }
+  return [value, select]
 }

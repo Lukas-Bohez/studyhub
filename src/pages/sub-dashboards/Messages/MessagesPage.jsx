@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useViewState } from '../../../router.js'
 import AppLink from '../../../components/navigation/AppLink/AppLink.jsx'
 import Icon from '../../../components/ui/Icon/Icon.jsx'
 import './MessagesPage.css'
@@ -25,9 +26,9 @@ export default function MessagesPage({
   folder: initialFolder,
   initialFilter,
 }) {
-  const [folder, setFolder] = useState(initialFolder === 'verzonden' ? 'verzonden' : 'ontvangen')
-  const [filter, setFilter] = useState(initialFilter === 'unread' ? 'unread' : 'all')
-  const [selectedId, setSelectedId] = useState(openId)
+  const [folder, setFolder] = useViewState(initialFolder === 'verzonden' ? 'verzonden' : 'ontvangen')
+  const [filter, setFilter] = useViewState(initialFilter === 'unread' ? 'unread' : 'all')
+  const [selectedId, setSelectedId] = useViewState(openId)
 
   const inFolder = messages.filter((message) => Boolean(message.sent) === (folder === 'verzonden'))
   const visible = inFolder.filter(
@@ -40,10 +41,7 @@ export default function MessagesPage({
     if (openId) onRead(openId)
   }, [openId, onRead])
 
-  const open = (message) => {
-    setSelectedId(message.id)
-    onRead(message.id)
-  }
+  const open = (message) => setSelectedId(message.id, () => onRead(message.id))
 
   return (
     <div className="inbox">
@@ -87,7 +85,7 @@ export default function MessagesPage({
           </div>
         ) : null}
 
-        <ul className="inbox__items">
+        <ul className="inbox__items" data-view-panel>
           {visible.map((message) => (
             <li key={message.id}>
               <button
@@ -129,7 +127,7 @@ export default function MessagesPage({
       </section>
 
       {selected ? (
-        <article className="inbox__detail panel-shell" aria-labelledby="message-subject">
+        <article className="inbox__detail panel-shell" data-view-panel style={{ '--view-panel': 'content-detail' }} aria-labelledby="message-subject">
           <h2 id="message-subject" className="inbox__subject">
             {selected.subject}
           </h2>
@@ -179,7 +177,7 @@ export default function MessagesPage({
           </div>
         </article>
       ) : (
-        <p className="panel__empty">Kies links een bericht om het te lezen.</p>
+        <p className="panel__empty" data-view-panel style={{ '--view-panel': 'content-detail' }}>Kies links een bericht om het te lezen.</p>
       )}
     </div>
   )

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useViewState } from '../../../router.js'
 import { courses } from '../../../data.js'
 import CourseCard from '../../../components/dashboard/CourseCard/CourseCard.jsx'
 import Icon from '../../../components/ui/Icon/Icon.jsx'
@@ -22,8 +22,8 @@ const SORTS = {
 }
 
 export default function CoursesPage({ query, matches }) {
-  const [year, setYear] = useState('all')
-  const [sort, setSort] = useState('naam')
+  const [year, setYear] = useViewState('all')
+  const [sort, setSort] = useViewState('naam')
 
   const visible = courses
     .filter(
@@ -56,7 +56,7 @@ export default function CoursesPage({ query, matches }) {
           <select
             id="course-sort"
             className="select__input"
-            value={sort}
+            defaultValue="naam"
             onChange={(event) => setSort(event.target.value)}
           >
             {Object.entries(SORTS).map(([id, item]) => (
@@ -76,6 +76,8 @@ export default function CoursesPage({ query, matches }) {
           <section
             key={section.tab}
             className="course-group"
+            data-view-panel
+            style={{ '--view-panel': `courses-${section.tab}` }}
             aria-labelledby={`group-${section.tab}`}
           >
             <h2 id={`group-${section.tab}`} className="course-group__title">
@@ -93,7 +95,7 @@ export default function CoursesPage({ query, matches }) {
       })}
 
       {visible.length === 0 ? (
-        <p className="panel__empty">Geen vakken gevonden voor deze keuze.</p>
+        <p className="panel__empty" data-view-panel>Geen vakken gevonden voor deze keuze.</p>
       ) : null}
     </>
   )

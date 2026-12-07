@@ -2,15 +2,21 @@ import { paths } from '../../../router.js'
 import AppLink from '../../navigation/AppLink/AppLink.jsx'
 import './CourseCard.css'
 
-// Shared element (zoals de tegels in Lavos, week 5): de kaart waarop je klikt krijgt vlak voor de
-// navigatie de view-transition-name "course-card". Het paneel "Over dit vak" op het detailscherm heeft
-// dezelfde naam (CourseDetailPage.css), dus de browser laat de kaart uitgroeien tot dat paneel.
-// De naam staat niet vast op elke kaart: dan zouden de kaarten uit de tabwissel in "Mijn vakken"
-// (CourseSection) uit de schuivende lijst gehaald worden.
-const markAsSharedElement = (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
-  const card = event.currentTarget.closest('.course-card')
-  if (card) card.style.viewTransitionName = 'course-card'
+// Alleen de aangeklikte kaart deelt de naam met het detail in requirements.css.
+// Ruim de markering op wanneer de browser de oude weergave heeft opgenomen.
+let clearSharedSource
+const markAsSharedElement = (link) => {
+  clearSharedSource?.()
+  const card = link.closest('.course-card')
+  if (!card) return
+  card.setAttribute('data-view-source', '')
+  const clear = () => {
+    if (clearSharedSource !== clear) return
+    card.removeAttribute('data-view-source')
+    clearSharedSource = undefined
+  }
+  clearSharedSource = clear
+  return clear
 }
 
 export default function CourseCard({ course }) {
@@ -25,7 +31,7 @@ export default function CourseCard({ course }) {
       <div className="course-card__body">
         {/* De titel is de link; zijn ::after bedekt de hele kaart (Links.css), dus de kaart is aan te klikken. */}
         <h3 className="course-card__title">
-          <AppLink to={paths.vak(id)} className="stretched-link" onClick={markAsSharedElement}>
+          <AppLink to={paths.vak(id)} className="stretched-link" onBeforeCapture={markAsSharedElement}>
             {name}
           </AppLink>
         </h3>

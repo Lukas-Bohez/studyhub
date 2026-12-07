@@ -392,3 +392,9 @@
     gap: var(--space-3);
   }
 }
+
+@layer components {
+  .table tbody tr:has(.table__title a:focus-visible) {
+    background: var(--color-brand-subtle);
+  }
+}

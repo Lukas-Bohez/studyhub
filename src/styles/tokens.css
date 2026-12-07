@@ -241,3 +241,34 @@
     --space-6: 1.5rem;
   }
 }
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-motion='slow'] {
+    --demo-duration-factor: 1.65;
+  }
+
+  :root[data-motion='reduced'] {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-chart: 0.01ms;
+    --duration-view: 0.01ms;
+    --duration-view-exit: 0.01ms;
+    --duration-hover: 0.01ms;
+    --duration-theme: 0.01ms;
+    --duration-bop: 0.01ms;
+    --duration-search: 0.01ms;
+    --duration-check: 0.01ms;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

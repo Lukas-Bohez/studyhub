@@ -2,7 +2,7 @@
 
 **StudyHub** is een responsive studentendashboard voor studenten met een afwijkend of gecombineerd studietraject. De eerste schermweergave helpt drie vragen beantwoorden. Welke lessen en deadlines vragen aandacht? Hoe sta ik ervoor in mijn vakken? Welke nieuwe berichten, te late opdrachten en examens moet ik zien?
 
-[Live demo](https://lukas-bohez.github.io/studyhub/) · [Broncode](https://github.com/Lukas-Bohez/studyhub) · [Openbaar Figma-bestand](https://github.com/Lukas-Bohez/studyhub/releases/latest/download/StudyHub.fig) · [Requirements per onderdeel](requirements.md)
+[Live demo](https://lukas-bohez.github.io/studyhub/) · [Broncode](https://github.com/Lukas-Bohez/studyhub) · [Openbare Figma-snapshot](../design/StudyHub.fig) · [Requirements per onderdeel](requirements.md)
 
 ## Projectgegevens
 
