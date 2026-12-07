@@ -200,3 +200,15 @@
     gap: var(--space-1);
   }
 }
+
+@layer components {
+  .field .select__input:user-invalid,
+  .field .select__input[aria-invalid='true'] {
+    border-color: var(--color-status-error-text);
+    border-width: var(--border-width-focus);
+  }
+
+  .field:has(:user-invalid) .field__label {
+    color: var(--color-status-error-text);
+  }
+}

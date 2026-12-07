@@ -1,0 +1,196 @@
+@layer components {
+  .overview {
+    container: overview / inline-size;
+  }
+
+  @container overview (min-width: 38rem) {
+    .overview__priority {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overview__priority > #resultaten {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container overview (min-width: 60rem) {
+    .overview__priority {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .overview__priority > #resultaten {
+      grid-column: auto;
+    }
+  }
+
+  @container overview (max-width: 37.99rem) {
+    .overview__priority,
+    .overview .grid-stats,
+    .overview__secondary {
+      gap: var(--space-4);
+    }
+
+    .overview .panel,
+    .overview .stat {
+      padding: var(--space-4);
+    }
+
+    .overview .courses__header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .overview .courses__link {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .overview .tabs {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+    }
+
+    .overview .tab {
+      padding-inline: var(--space-2);
+    }
+
+    .overview .courses__list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(16.5rem, calc(100% - var(--space-6)));
+      gap: var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+    }
+
+    .overview .courses__item {
+      scroll-snap-align: start;
+    }
+
+    .overview .course-card:focus-visible {
+      outline-offset: calc(-1 * var(--border-width-focus));
+    }
+  }
+
+  @container panel (min-width: 22rem) {
+    .deadline-filter {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+  }
+
+  .courses__item {
+    container: course / inline-size;
+  }
+
+  .course-group__item {
+    container: course / inline-size;
+  }
+
+  @container course (inline-size < 16rem) {
+    .course-card__cover {
+      block-size: 4rem;
+    }
+
+    .course-card__title {
+      font-size: var(--text-base);
+    }
+
+    .course-card__body {
+      padding: var(--space-3);
+    }
+  }
+
+  @container panel (max-width: 24rem) {
+    #resultaten > .panel__header {
+      display: grid;
+      justify-content: stretch;
+      justify-items: start;
+    }
+  }
+
+  @container panel (inline-size < 22rem) {
+    .exam-details__summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .exam-details__summary .chip {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}
+
+@layer layout {
+  .main {
+    display: grid;
+    /* minmax(0, 1fr): zonder dit groeit de kolom mee met de breedste inhoud
+       (bv. de tabs) en loopt de pagina op mobiel buiten beeld. */
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .grid-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .grid-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 52rem) {
+    html {
+      scroll-padding-block-end: calc(var(--mobile-nav-height, 4.9375rem) + var(--space-2));
+    }
+
+
+    .main {
+      gap: var(--space-4);
+      padding: var(--space-4);
+      padding-block-end: calc(var(--space-4) + var(--mobile-nav-height, 4.9375rem));
+    }
+
+    /* Vier tegels worden 2 × 2, kompakter en zonder icoon (zie StatTile.css). */
+    .grid-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+}
+
+@layer components {
+  .detail {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: 'main side';
+    align-items: start;
+  }
+
+  .detail__main {
+    grid-area: main;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .detail__side {
+    grid-area: side;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 64rem) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'main' 'side';
+    }
+  }
+}

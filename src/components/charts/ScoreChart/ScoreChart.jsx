@@ -19,7 +19,7 @@ const GEOMETRY = {
 
 // Micro-interactie 2: Week/Semester.
 // Trigger: een klik op een segmentknop. Regel: de gekozen reeks wordt de actieve.
-// Feedback: elke vulling groeit of krimpt met een transitie op transform (CSS, ScoreChart.css),
+// Feedback: elke vulling groeit of krimpt met een transitie op transform (requirements.css),
 // de cijfers wisselen, en de beschrijving voor schermlezers wordt bijgewerkt.
 export default function ScoreChart({
   scores,

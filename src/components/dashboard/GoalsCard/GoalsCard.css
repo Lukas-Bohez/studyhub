@@ -99,3 +99,10 @@
     transition: color var(--duration-base) var(--ease-out);
   }
 }
+
+@layer components {
+  .task:has(.task__input:focus-visible) {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}

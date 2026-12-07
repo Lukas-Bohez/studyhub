@@ -67,3 +67,81 @@
     }
   }
 }
+
+@layer components {
+  .stat--hover {
+    transition:
+      translate var(--duration-hover) var(--ease-out),
+      border-color var(--duration-hover) var(--ease-out),
+      background-color var(--duration-hover) var(--ease-out),
+      box-shadow var(--duration-hover) var(--ease-out);
+  }
+
+  .stat--link:has(.stretched-link:focus-visible) {
+    background: color-mix(in srgb, var(--accent-bg) 62%, var(--color-surface-card));
+  }
+
+  .stat--link:has(.stretched-link:active) {
+    border-color: var(--color-stat-foreground);
+  }
+
+  @media (hover: hover) {
+    .stat--hover:hover {
+      translate: 0 -3px;
+      border-color: color-mix(
+        in srgb,
+        var(--color-stat-foreground) 46%,
+        var(--color-border-default)
+      );
+      background: color-mix(in srgb, var(--accent-bg) 62%, var(--color-surface-card));
+      box-shadow: 0 0.6rem 1.4rem color-mix(in srgb, var(--color-stat-foreground) 14%, transparent);
+    }
+
+    .stat--link:hover .stat__arrow {
+      translate: 3px 0;
+    }
+
+    .stat--hover:hover .stat__icon {
+      animation: card-boop var(--duration-bop) var(--ease-out) both;
+    }
+  }
+
+  .stat--link:has(.stretched-link:focus-visible) .stat__icon {
+    animation: card-boop var(--duration-bop) var(--ease-out) both;
+  }
+
+  @keyframes card-boop {
+    0%,
+    100% {
+      transform: none;
+    }
+    35% {
+      transform: translateY(-4px) rotate(-8deg) scale(1.16);
+    }
+    67% {
+      transform: translateY(1px) rotate(3deg) scale(0.96);
+    }
+  }
+}
+
+@layer components {
+  :root[data-motion='reduced'] .stat--hover,
+  :root[data-motion='reduced'] .stat__arrow {
+    translate: none;
+  }
+
+  :root[data-motion='reduced'] .stat--hover .stat__icon {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat--hover,
+    .stat__arrow {
+      translate: none !important;
+    }
+
+    .stat--hover .stat__icon {
+      animation: none !important;
+    }
+  }
+}

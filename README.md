@@ -23,7 +23,7 @@ npm run build
 
 - [`src/components`](src/components) groepeert herbruikbare componenten per functie. De JSX en de eigen stylesheet staan samen in de map met de naam van de component.
 - [`src/pages`](src/pages) bevat `main-dashboard`, `sub-dashboards`, `details`, `forms`, `account` en `support`. Elke pagina heeft een map met haar JSX en eventuele eigen opmaak.
-- [`src/presentatie/requirements.css`](src/presentatie/requirements.css) bevat de werkende CSS voor de verdediging. Bovenaan staan de Future CSS-features met de acties waarmee je ze toont. Daaronder staan de View Transitions, micro-interacties, toegankelijkheid en Grid.
+- [`src/presentatie/requirements.css`](src/presentatie/requirements.css) bevat één werkende demonstratie per onderdeel, met de Future CSS-features bovenaan. Aanvullende beweging en responsiviteit staan in `src/styles/` en bij de componenten.
 - [`src/styles`](src/styles) bevat gedeelde stijlen voor tokens, links, bediening en lijsten.
 
 ## Figma
@@ -39,8 +39,8 @@ Een weekdoel afvinken op Studieplanning is een extra voorbeeld. Het vinkje, de r
 
 ## Twee nieuwe CSS-features
 
-1. **Container queries.** Maak alleen **Vandaag** smaller. Bij minder dan `18rem` krijgt het label van de lessoort een eigen rij. Dezelfde stylesheet toont hoe het hoofddashboard van één naar twee of drie kolommen gaat. [Werkende CSS](src/presentatie/requirements.css)
-2. **`:has()`.** Vink een weekdoel aan en inspecteer de reactie van de hele taakrij. Tab daarna naar het zoekveld om ook de focusring rond het kader te tonen. [Werkende CSS](src/presentatie/requirements.css)
+1. **Container queries.** Maak alleen **Vandaag** smaller. Bij minder dan `18rem` krijgt het label van de lessoort een eigen rij. [Werkende CSS](src/presentatie/requirements.css)
+2. **`:has()`.** Vink een weekdoel aan en inspecteer de reactie van de hele taakrij. [Werkende CSS](src/presentatie/requirements.css)
 
 ## Beweging en View Transition
 
